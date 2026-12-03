@@ -2,123 +2,312 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kareerium</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Compare career paths in Bangladesh and abroad: check eligibility first, rank careers by your own priorities, and see the road to each one.">
+<link rel="canonical" href="https://prionta2018-collab.github.io/kareerium/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0F2342">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kareerium">
+<meta property="og:title" content="Kareerium — A Career Decision Guide">
+<meta property="og:description" content="Compare career paths in Bangladesh and abroad, checked against your education and ranked by your priorities.">
+<meta property="og:url" content="https://prionta2018-collab.github.io/kareerium/">
+<meta property="og:image" content="https://prionta2018-collab.github.io/kareerium/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kareerium — A Career Decision Guide">
+<meta name="twitter:description" content="Compare career paths in Bangladesh and abroad, checked against your education and ranked by your priorities.">
+<meta name="twitter:image" content="https://prionta2018-collab.github.io/kareerium/social-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* VOICE work: a decision tool, calm and exact, like a good transit authority's planner
-   IDEA a route map: your degree is the origin, Bangladesh (green line) and abroad (blue line) branch, then merge into your shortlist
-   PICTURE the live route map with stations that light up as you choose, then the ranked shortlist and a pathway tree
-   COLOUR white ground, Bangladesh green leads, abroad blue supports, flag red marks gaps and warnings
-   TYPE Hind Siliguri 700 for titles (Bangla-ready), Inter for text
-   LAYOUT form left, live map right on laptop; on phone title, map, controls */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1511);--ink:light-dark(#11201a,#e6efe9);--mut:light-dark(#4f625a,#9fb3a9);--sf:light-dark(#f3f7f4,#12211a);--ln:light-dark(#d3dfd8,#27392f);--g:light-dark(#006a4e,#34c592);--gt:light-dark(#e2f1ea,#10302a);--b:light-dark(#2350a8,#86a8ff);--bt:light-dark(#e7edfa,#17213b);--r:light-dark(#c8102e,#ff6b7c);--rt:light-dark(#fde8eb,#3a1920);--on:light-dark(#ffffff,#08130e)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+body{margin:0}
+/* Layout follows Research Trail: a deep-navy sidebar frames a white working column; each step opens with a tinted page header.
+   One blue accent for actions. Data colours: Bangladesh green, abroad blue, warnings in rust. Step hues appear only on small icons. */
+:root{
+  --paper:#FFFFFF; --surface:#FFFFFF; --sunk:#F3F5F9; --ink:#172033; --muted:#4A5568; --faint:#6B7588;
+  --line:#E2E6EE; --line-strong:#B8C1CF;
+  --accent:#2E4FA8; --accent-ink:#FFFFFF; --accent-soft:#EAF0FB;
+  --ok:#23784A; --ok-soft:#E8F4ED; --warn:#A8461C; --warn-soft:#FCEFE9;
+  --side-bg:#0F2342; --hero-bg:#F4F7FC; --hero-grid:rgba(46,79,168,.07);
+  --c-start:#2E4FA8; --c-education:#2F7F7A; --c-destination:#2B7AA0; --c-sectors:#A86A22;
+  --c-priorities:#7559B3; --c-results:#4A864C; --c-compare:#AD5170; --c-database:#5E6B78;
+  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --side:280px; --radius:14px;
+  --shadow:0 1px 2px rgba(23,32,51,.04), 0 6px 18px rgba(23,32,51,.07);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E131A; --surface:#151C26; --sunk:#121821; --ink:#E7ECF3; --muted:#B2BCCB; --faint:#8B96A7;
+  --line:#263142; --line-strong:#465365;
+  --accent:#9DB4F5; --accent-ink:#0E131A; --accent-soft:#222D47;
+  --ok:#7CCB9C; --ok-soft:#1B2C24; --warn:#F0A27F; --warn-soft:#33221A;
+  --side-bg:#0A1322; --hero-bg:#131B28; --hero-grid:rgba(157,180,245,.06);
+  --c-start:#9DB4F5; --c-education:#72C2BC; --c-destination:#7FC0E2; --c-sectors:#E2AE70;
+  --c-priorities:#B8A3EA; --c-results:#92CA93; --c-compare:#E59DB3; --c-database:#AAB6C2;
+  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E131A; --surface:#151C26; --sunk:#121821; --ink:#E7ECF3; --muted:#B2BCCB; --faint:#8B96A7;
+  --line:#263142; --line-strong:#465365;
+  --accent:#9DB4F5; --accent-ink:#0E131A; --accent-soft:#222D47;
+  --ok:#7CCB9C; --ok-soft:#1B2C24; --warn:#F0A27F; --warn-soft:#33221A;
+  --side-bg:#0A1322; --hero-bg:#131B28; --hero-grid:rgba(157,180,245,.06);
+  --c-start:#9DB4F5; --c-education:#72C2BC; --c-destination:#7FC0E2; --c-sectors:#E2AE70;
+  --c-priorities:#B8A3EA; --c-results:#92CA93; --c-compare:#E59DB3; --c-database:#AAB6C2;
+  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}
+/* short names used by the planner's drawings */
+:root,:root[data-theme]{--bg:var(--surface);--mut:var(--muted);--sf:var(--sunk);--ln:var(--line);--g:var(--ok);--gt:var(--ok-soft);--b:var(--accent);--bt:var(--accent-soft);--r:var(--warn);--rt:var(--warn-soft);--on:var(--accent-ink)}
+
+[hidden]{display:none!important}
+html{font-size:100%;scroll-padding-top:24px}
+html[data-size="l"]{font-size:112.5%}
+html[data-size="xl"]{font-size:125%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Hind Siliguri",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(32px,4.6vw,50px)}
-h2{font-size:clamp(24px,3vw,32px)}
-h3{font-size:19px;line-height:1.25}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.22;margin:0 0 .45em;color:var(--ink);font-weight:600}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.01em}
+h2{font-size:1.45rem}
+h3{font-size:1.15rem}
 p{margin:0 0 .8em}
-a{color:var(--b)}
-.mut{color:var(--mut)}
-.small{font-size:14px}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-.topin{display:flex;align-items:center;gap:14px;padding:8px max(4vw,16px);max-width:1320px;margin:auto}
-.brand{font:700 18px "Hind Siliguri",sans-serif;white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
-.brand i{width:14px;height:14px;border-radius:50%;background:var(--g);box-shadow:8px 0 0 var(--b);margin-right:8px;flex:none}
-.steps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.steps a{flex:none;padding:10px 12px;border-radius:8px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
-.steps a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:11px;margin-right:6px}
-.steps a.on{background:var(--gt);color:var(--g)}
-.steps a:hover{color:var(--ink)}
-.band{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:auto}
-.tint{background:var(--gt)}
-.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
-.sticky{position:sticky;top:76px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.split>.side{order:-1}}
-.panel{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.mut{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface))}
+.tile.lg{width:56px;height:56px;border-radius:15px}
+.tile.lg .ico{width:28px;height:28px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+aside.sidebar,.topbar{
+  --ink:#EAF0F8; --muted:#BAC6D7; --faint:#8F9EB5; --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.24);
+  --sunk:rgba(255,255,255,.06); --surface:var(--side-bg); --ok:#7CCB9C;
+  --accent:#AFC2F8; --accent-ink:#0F2342; --accent-soft:rgba(175,194,248,.16);
+  --c-start:#AFC2F8; --c-education:#7FCFC8; --c-destination:#8FCDEB; --c-sectors:#EDB878;
+  --c-priorities:#C6B2F1; --c-results:#A0D4A1; --c-compare:#EEAABF; --c-database:#BAC6D2;
+  background:var(--side-bg); color:var(--ink); color-scheme:dark;
+}
+aside.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.side-head{flex:none;padding:24px 20px 20px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.side-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 12px 24px max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.brand{display:flex;gap:11px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand b{font-family:var(--f-display);font-size:1.25rem;font-weight:700;line-height:1.15}
+.brand .bt{display:flex;flex-direction:column}
+.brand small{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+.nav a{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:11px;padding:7px 10px 7px 8px;border-radius:10px;text-decoration:none;color:var(--ink);line-height:1.3;font-size:.97rem}
+.nav a .tile{width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--c) 18%,var(--side-bg))}
+.nav a .tile .ico{width:18px;height:18px}
+.nav a:hover{background:rgba(255,255,255,.06)}
+.nav a[aria-current="page"]{background:rgba(255,255,255,.11);color:#FFFFFF;font-weight:700}
+.nav a[aria-current="page"] .tile{background:var(--c);color:var(--side-bg)}
+.nav .sub{display:block;font-size:.72rem;color:var(--faint);font-weight:400;font-family:var(--f-mono);margin-top:1px}
+.nav .prog{font-family:var(--f-mono);font-size:.72rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.nav .prog.done{color:var(--ok)}
+.navlabel{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:0 10px;margin-bottom:8px}
+.tools{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:auto}
+.tools .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools .row span{font-size:.84rem;color:var(--muted)}
+.segc{display:inline-flex;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden}
+.segc button{font:inherit;font-size:.82rem;border:0;background:transparent;color:var(--ink);padding:5px 10px;cursor:pointer;min-width:34px}
+.segc button+button{border-left:1px solid var(--line-strong)}
+.segc button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+
+main{min-width:0;padding-block:48px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(0px,3vw,40px);container-type:inline-size}
+
+.topbar{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside.sidebar{display:none}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--side-bg)}
+  .topbar{display:block;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-bottom:1px solid var(--line);padding-block:10px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .topbar .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .topbar .brand b{font-size:1.1rem}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;display:flex;align-items:center;gap:6px;font-size:.9rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);white-space:nowrap}
+  .chips a .ico{width:16px;height:16px;color:var(--c)}
+  .chips a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--side-bg);font-weight:700}
+  .chips a[aria-current="page"] .ico{color:var(--side-bg)}
+  main{padding-block:24px 32px}
+  html{scroll-padding-top:120px}
+}
+.mtools{display:flex;gap:6px}
+.iconbtn{font:inherit;font-size:.85rem;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;min-height:36px}
+.iconbtn .ico{width:18px;height:18px}
+
+/* page headers */
+.pagehero{padding:30px 32px;border-radius:20px;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));margin-bottom:32px}
+.phead{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.phead .tile{grid-row:span 2;background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.phead h1{margin:0}
+.lede{font-size:1.12rem;color:var(--muted);max-width:64ch;line-height:1.65;margin:16px 0 0}
+@media (max-width:600px){.pagehero{padding:22px 20px}.phead{grid-template-columns:1fr}.phead .tile{grid-row:auto;width:44px;height:44px}}
+.hero{padding:52px clamp(22px,5vw,56px) 48px;border-radius:22px;background-color:var(--hero-bg);background-image:linear-gradient(var(--hero-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hero-grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px;border:1px solid var(--line);margin-bottom:48px}
+.hero-in{display:flex;flex-direction:column;gap:18px;max-width:720px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.5rem);letter-spacing:-.015em;line-height:1.08;margin:0}
+.hero-sub{font-family:var(--f-display);font-size:clamp(1.18rem,2.3vw,1.45rem);line-height:1.42;font-weight:500;color:var(--ink);max-width:38ch;margin:0}
+.hero .lede{margin:0;font-size:1.05rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.search{position:relative;max-width:620px;margin-top:10px}
+.search .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search input{font:inherit;font-size:1.05rem;width:100%;padding:15px 16px 15px 48px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);min-height:52px}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.hint{font-size:.84rem;color:var(--faint);margin-top:-8px}
+.hint kbd{font-family:var(--f-mono);font-size:.78rem;padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:var(--surface)}
+@media (hover:none){.hint{display:none}}
+section.block{margin-bottom:56px}
+.bhead{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.bhead h2{margin:0}
+.bhead p{color:var(--muted);max-width:64ch;margin:0}
+.intro3{display:grid;grid-template-columns:1fr;gap:22px}
+@container (min-width:720px){.intro3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+.intro3>div{--k:var(--accent);padding:20px 22px;border-radius:14px;background:color-mix(in srgb,var(--k) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--k) 24%,var(--line))}
+.intro3>div:nth-child(2){--k:var(--c-education)}
+.intro3>div:nth-child(3){--k:var(--c-priorities)}
+.intro3 h3{font-family:var(--f-body);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--k);margin-bottom:8px;font-weight:700}
+.intro3 p{color:var(--muted);line-height:1.65;margin:0}
+.where{display:grid;grid-template-columns:1fr;gap:12px}
+@container (min-width:480px){.where{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:860px){.where{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.where button{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--surface));color:var(--ink);font-weight:700;line-height:1.3;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.where button:hover{border-color:var(--c);box-shadow:var(--shadow)}
+.where small{display:block;font-weight:400;color:var(--faint);font-size:.84rem;margin-top:3px}
+.path{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;position:relative}
+.path::before{content:"";position:absolute;left:40px;top:30px;bottom:30px;width:2px;background:var(--line-strong)}
+.path a{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.path a:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.path .pnum{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--surface);border:2px solid var(--c,var(--accent));color:var(--c,var(--accent));font-weight:700;font-variant-numeric:tabular-nums}
+.path .pt b{display:block;font-family:var(--f-display);font-size:1.15rem;font-weight:600;line-height:1.3}
+.path .pt span{display:block;color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:2px}
+.path .pm{font-family:var(--f-mono);font-size:.74rem;color:var(--faint);white-space:nowrap;text-align:right}
+@container (max-width:560px){.path a{grid-template-columns:42px minmax(0,1fr);gap:14px}.path .pm{grid-column:2;text-align:left}}
+.resume{display:flex;align-items:center;gap:16px;padding:18px 22px;margin:-20px 0 48px;border-radius:16px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))}
+.resume:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.resume small{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.resume b{font-family:var(--f-display);font-size:1.12rem;font-weight:600}
+.resume .cico{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;flex:none;background:var(--accent);color:var(--accent-ink)}
+.resume .arrow{margin-left:auto;font-size:1.4rem;color:var(--accent)}
+.qres{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lk{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);color:var(--ink);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.lk:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.lk b{line-height:1.35}
+.lk span{font-size:.9rem;color:var(--muted)}
+.lk .u{font-family:var(--f-mono);font-size:.72rem;color:var(--faint);margin-top:auto;padding-top:4px}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-weight:700}
+.pager a:hover{border-color:var(--accent)}
+.pager a.next{text-align:right;grid-column:2;background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.pager small{font-family:var(--f-mono);font-size:.74rem;color:var(--faint);font-weight:400}
+@media (max-width:560px){.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}}
+.sitefoot{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px;font-size:.9rem;color:var(--muted)}
+.sitefoot b{display:block;font-family:var(--f-display);font-size:1.12rem;color:var(--ink);margin-bottom:4px}
+.sitefoot p{line-height:1.6;margin:0}
+.sitefoot p+p{margin-top:8px}
+@media (max-width:700px){.sitefoot{grid-template-columns:1fr}}
+.skip{position:fixed;left:12px;top:-80px;z-index:70;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer}
+.skip:focus{top:12px}
+h1[tabindex="-1"]:focus{outline:none}
+
+/* planner layout */
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.sticky{position:sticky;top:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start}
+@container (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:800px){.split{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.split>.side{order:-1}}
+@media (max-width:900px){.sticky{position:static}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:none}
+.panel.sunk{background:var(--sunk)}
 .fig{position:relative;min-height:460px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:Inter,sans-serif;paint-order:stroke;stroke:var(--sv,var(--bg));stroke-width:4px;stroke-linejoin:round}
-.tint svg text{--sv:var(--gt)}
-.panel svg text{--sv:var(--sf)}
-label.f{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
-select,input[type=text],input[type=number],textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
-textarea{min-height:140px;font:14px/1.4 ui-monospace,monospace}
-select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 50%,transparent);outline-offset:2px}
+svg text{font-family:var(--f-body);paint-order:stroke;stroke:var(--sv,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.panel.sunk svg text{--sv:var(--sf)}
+label.f{display:block;font-weight:700;font-size:.95rem;margin:18px 0 6px}
+select,input[type=text],input[type=number],textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;padding:10px 12px;width:100%;min-height:46px}
+textarea{min-height:140px;font-family:var(--f-mono);font-size:.85rem;line-height:1.5}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.btn:hover{border-color:var(--g)}
-.btn.pri{background:var(--g);border-color:var(--g);color:var(--on)}
-.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+@container (max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.btn{font:inherit;font-size:.95rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{color:var(--accent-ink);filter:brightness(1.08)}
+.btn.lg{padding:11px 20px;font-size:1rem}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.875rem;border-radius:10px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--on)}
-.chip.ab[aria-pressed=true]{background:var(--b);border-color:var(--b)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px}
-.card{text-align:left;border:1.5px solid var(--ln);border-radius:14px;padding:16px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px}
-.card[aria-pressed=true]{border-color:var(--g);background:var(--gt);box-shadow:inset 0 0 0 1.5px var(--g)}
-.card.ab[aria-pressed=true]{border-color:var(--b);background:var(--bt);box-shadow:inset 0 0 0 1.5px var(--b)}
-.card strong{font:700 18px "Hind Siliguri",sans-serif}
-.card .mut{font-size:14px}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--gt);color:var(--g);white-space:nowrap}
-.tag.ab{background:var(--bt);color:var(--b)}
+.chip{font:inherit;font-size:.92rem;min-height:40px;padding:7px 15px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--surface);font-weight:700}
+.chip.ab[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--accent-ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
+.card{text-align:left;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.card[aria-pressed=true]{border-color:var(--g);background:var(--gt);box-shadow:inset 0 0 0 1px var(--g)}
+.card.ab[aria-pressed=true]{border-color:var(--b);background:var(--bt);box-shadow:inset 0 0 0 1px var(--b)}
+.card strong{font-family:var(--f-display);font-size:1.12rem;font-weight:600}
+.card .mut{font-size:.9rem}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:var(--gt);color:var(--g);white-space:nowrap}
+.tag.ab,.tag.plan{background:var(--bt);color:var(--b)}
 .tag.gap{background:var(--rt);color:var(--r)}
-.tag.plan{background:var(--bt);color:var(--b)}
-.tag.est{background:var(--sf);color:var(--mut);border:1px solid var(--ln)}
+.tag.est{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
 .sl{display:grid;grid-template-columns:minmax(0,1fr) 120px 30px;align-items:center;gap:10px;padding:5px 0}
-.sl span{font-size:15px}
-.sl output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.sl span{font-size:.95rem}
+.sl output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--g) var(--p,50%),var(--ln) var(--p,50%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--g) var(--p,50%),var(--ln) var(--p,50%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--g);margin-top:-8px}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
-.funnel div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;margin:8px 0}
-.funnel i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--ln);overflow:hidden;display:block}
-.funnel i b{display:block;height:100%;background:var(--g)}
-.funnel strong{font-variant-numeric:tabular-nums}
-.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0 8px}
-.best button{text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer}
-.best button:hover{border-color:var(--g)}
-.best small{display:block;color:var(--mut);font-size:13px}
-.best strong{display:block;font-size:15px;line-height:1.3;margin:2px 0 4px}
-.tier{margin-top:28px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--line-strong) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--line-strong) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.funnel div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:.875rem;margin:8px 0}
+.funnel i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
+.funnel i b{display:block;height:100%;background:var(--accent)}
+.funnel strong{font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-weight:500}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:18px 0 8px}
+.best button{text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.best button:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.best small{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.best strong{display:block;font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.3;margin:4px 0 6px}
+.tier{margin-top:32px}
 .tier>h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.res{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--ln)}
-.res .sc{grid-row:span 3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums;background:conic-gradient(var(--c,var(--g)) calc(var(--v)*1%),var(--ln) 0);position:relative}
-.res .sc::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
-.res .sc span{position:relative;font-size:15px}
-.res h4{margin:0;font-size:17px;line-height:1.3}
-.res .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut)}
-.res ul{margin:4px 0 0;padding:0;list-style:none;font-size:14.5px}
+.res{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:18px 0;border-top:1px solid var(--line)}
+.res .sc{grid-row:span 3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums;background:conic-gradient(var(--c,var(--g)) calc(var(--v)*1%),var(--line) 0);position:relative}
+.res .sc::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--sv,var(--surface))}
+.res .sc span{position:relative;font-size:.95rem;font-family:var(--f-mono)}
+.res h4{margin:0;font-size:1.08rem;line-height:1.3}
+.res .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.875rem;color:var(--muted)}
+.res ul{margin:4px 0 0;padding:0;list-style:none;font-size:.92rem}
 .res li{padding-left:20px;position:relative}
 .res li::before{content:"+";position:absolute;left:4px;color:var(--g);font-weight:700}
 .res li.w::before{content:"–";color:var(--r)}
 .res .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.res .w2{color:var(--r)}
 .nw{white-space:nowrap}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--ln)}
-th{font-size:13.5px;color:var(--mut);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);line-height:1.5}
+th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:700;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:var(--bg);min-width:150px;font-weight:600;color:var(--ink);z-index:1}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:var(--surface);min-width:150px;font-weight:700;color:var(--ink);z-index:1}
+.cmp thead th:first-child{background:var(--sunk)}
 .cmp td{min-width:190px}
 .dots{display:inline-flex;gap:3px;vertical-align:middle}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--ln)}
-.dots i.f{background:var(--g)}
-.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}
+.dots i.f{background:var(--accent)}
+.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:.875rem}
 .bars i{height:14px;border-radius:3px;background:var(--g);display:block;min-width:2px}
 .bars i.neg{background:var(--r)}
 .bars span{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -127,71 +316,115 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .route li{position:relative;padding:0 0 16px 32px}
 .route li::before{content:"";position:absolute;left:8px;top:6px;bottom:-6px;width:4px;background:var(--c,var(--g))}
 .route li:last-child::before{display:none}
-.route li::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c,var(--g))}
+.route li::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:4px solid var(--c,var(--g))}
 .route li.done::after{background:var(--c,var(--g))}
 .route li.gap::after{border-color:var(--r)}
 .route b{display:block}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(5,15,10,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,19,34,.6);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
 .modal.open{display:flex}
 .mbox td.n{white-space:normal;min-width:6.5em}
-.mbox{background:var(--bg);border-radius:16px;max-width:880px;width:100%;padding:clamp(18px,3vw,32px);position:relative}
-.mbox .x{position:absolute;top:12px;right:12px}
+.mbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;max-width:880px;width:100%;padding:clamp(20px,3vw,34px);position:relative;box-shadow:var(--shadow)}
+.mbox .x{position:absolute;top:14px;right:14px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;margin:14px 0}
-.kv h4{margin:0 0 4px;font-size:14px;color:var(--mut);font-weight:600}
-.kv p{margin:0;font-size:15px}
-.note{border-left:4px solid var(--r);background:var(--rt);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px;margin:12px 0}
-.info{border-left:4px solid var(--b);background:var(--bt);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px;margin:12px 0}
-.fb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
-.fb i{display:block;height:10px;border-radius:5px;background:var(--ln);position:relative;overflow:hidden}
-.fb i b{position:absolute;inset:0 auto 0 0;background:var(--g)}
-.fb span{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.kv h4{margin:0 0 4px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:500}
+.kv p{margin:0;font-size:.95rem}
+.note,.info{display:block;padding:16px 20px;border-radius:14px;font-size:.92rem;margin:14px 0;line-height:1.6}
+.note{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 32%,var(--line))}
+.note b:first-child{color:var(--warn)}
+.info{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))}
+.fb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:.875rem;margin:6px 0}
+.fb i{display:block;height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.fb i b{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.fb span{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-family:var(--f-mono)}
 .checks{list-style:none;padding:0;margin:0}
-.checks li{padding:3px 0 3px 26px;position:relative;font-size:15px}
+.checks li{padding:3px 0 3px 26px;position:relative;font-size:.95rem}
 .checks li::before{content:"○";position:absolute;left:2px;color:var(--r);font-weight:700}
 .checks li.ok::before{content:"✓";color:var(--g)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.show{opacity:1}
-footer{border-top:1px solid var(--ln);font-size:14px;color:var(--mut)}
-.cpill{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.thm{flex:none}
-.filt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.res .w2{color:var(--r)}
-@media print{.top,.cpill,footer,.side,.bt,.acts,.toast,.filt,#copysum,.thm{display:none!important}.band{padding:12px 0}.split,.two{display:block}.modal.open{position:static;display:block;background:none;padding:0}.mbox{max-width:none;padding:0}body{background:#fff;color:#000}}
-[hidden]{display:none!important}
-@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.sl{grid-template-columns:minmax(0,1fr) 96px 24px}.res{grid-template-columns:44px minmax(0,1fr)}.res .sc{width:44px;height:44px}.fig{min-height:430px}}
+.cpill{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.h3m{margin-top:32px}
+@media print{.topbar,aside.sidebar,.cpill,.sitefoot,.side,.bt,.acts,.toast,.filt,.pager,#copysum,.skip{display:none!important}.shell{display:block}main{padding:0}.split,.two{display:block}.modal.open{position:static;display:block;background:none;padding:0}.mbox{max-width:none;padding:0;border:0}body{background:#fff;color:#000}.pagehero,.hero{border:0;padding:0;background:none}}
+@media(max-width:600px){table{font-size:.82rem}th,td{padding:8px 7px}.sl{grid-template-columns:minmax(0,1fr) 96px 24px}.res{grid-template-columns:44px minmax(0,1fr)}.res .sc{width:44px;height:44px}.fig{min-height:430px}.panel{padding:16px}}
 @media(prefers-reduced-motion:no-preference){.st{transition:fill .35s,opacity .35s}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin">
-<a class="brand" href="#start"><i></i>Kareerium</a>
-<nav class="steps" id="steps" aria-label="Steps"></nav>
-<button class="btn sm thm" id="thm" data-act="theme" aria-label="Switch colour theme">Dark mode</button>
-</div></header>
+<button class="skip" id="skip" type="button">Skip to content</button>
+<div class="topbar">
+  <div class="head">
+    <a class="brand" href="#start"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 25V17M16 17L10.5 10M16 17L21.5 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10.5" cy="9.5" r="2.6" fill="var(--ok)"/><circle cx="21.5" cy="9.5" r="2.6" fill="var(--accent)"/><circle cx="16" cy="25" r="2.2" fill="currentColor"/></svg><b>Kareerium</b></a>
+    <div class="mtools">
+      <button class="iconbtn" id="m-size" type="button" aria-label="Change text size">Aa</button>
+      <button class="iconbtn" id="m-theme" type="button" aria-label="Change colour theme"></button>
+    </div>
+  </div>
+  <nav class="chips" id="chips" aria-label="Steps"></nav>
+</div>
 
-<main>
-<section data-v="start" class="band tint"><div class="wrap split">
-<div>
-<h1>Which career paths fit you, and what will it take to reach them?</h1>
-<p style="font-size:18px">Start with your degree, choose Bangladesh, abroad or both, then say what matters to you. The planner checks eligibility first, ranks careers by your own priorities, and shows the road to each one.</p>
-<div class="acts"><a class="btn pri" href="#education">Start with my profile</a><a class="btn" href="#results">See the example results</a></div>
-<h3 style="margin-top:24px">Or try an example person</h3><div class="seg" id="personas"></div>
-<div class="panel" style="margin-top:26px;background:var(--bg)">
-<h3 id="sampTitle">Top matches for the current profile</h3>
+<div class="shell">
+  <aside class="sidebar" aria-label="Site navigation">
+    <div class="side-head">
+      <a class="brand" href="#start"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 25V17M16 17L10.5 10M16 17L21.5 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10.5" cy="9.5" r="2.6" fill="var(--ok)"/><circle cx="21.5" cy="9.5" r="2.6" fill="var(--accent)"/><circle cx="16" cy="25" r="2.2" fill="currentColor"/></svg><span class="bt"><b>Kareerium</b><small>Career decision guide</small></span></a>
+    </div>
+    <div class="side-scroll">
+      <div>
+        <div class="navlabel">The decision path</div>
+        <ul class="nav" id="nav"></ul>
+      </div>
+      <div>
+        <div class="navlabel">Tools and reference</div>
+        <ul class="nav" id="nav2"></ul>
+      </div>
+      <div class="tools" aria-label="Display settings">
+        <div class="row"><span>Text size</span>
+          <div class="segc" role="group" aria-label="Text size"><button type="button" data-size="m" style="font-size:.8rem">A</button><button type="button" data-size="l" style="font-size:.95rem">A</button><button type="button" data-size="xl" style="font-size:1.1rem">A</button></div></div>
+        <div class="row"><span>Theme</span>
+          <div class="segc" role="group" aria-label="Colour theme"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div>
+      </div>
+    </div>
+  </aside>
+
+<main id="main"><div class="wrap">
+<section data-v="start" class="view">
+<section class="hero"><div class="hero-in">
+<span class="eyebrow">Free career decision guide · Bangladesh and abroad</span>
+<h1 tabindex="-1">Kareerium</h1>
+<p class="hero-sub">Which career paths fit you, and what will it take to reach them?</p>
+<p class="lede">Start with your degree, choose Bangladesh, abroad or both, then say what matters to you. Kareerium checks eligibility first, ranks careers by your own priorities, and shows the road to each one.</p>
+<div class="cta-row"><a class="btn pri lg" href="#education">Start with Step 1 →</a><a class="btn lg" href="#results">See the example results</a></div>
+<div class="search"><span data-icon="search"></span><input id="q" type="search" aria-label="Search all careers" placeholder="Search: BCS, Bangladesh Bank, PhD, Germany…" autocomplete="off"></div>
+<span class="hint">Tip: press <kbd>/</kbd> to search careers from any page</span>
+</div></section>
+<div id="resumeBox"></div>
+<section class="block" id="qwrap" hidden><div class="bhead"><h2 id="qcount">Results</h2></div><div class="qres" id="qres"></div></section>
+<div id="homeMain">
+<section class="block"><div class="intro3">
+<div><h3>Who it’s for</h3><p>Students finishing HSC or a degree, recent graduates, and anyone weighing a government job against private work or study abroad.</p></div>
+<div><h3>What’s inside</h3><p id="insideTxt">Careers in Bangladesh and abroad, eligibility checks, pay scales, a side-by-side comparison and a roadmap for each career.</p></div>
+<div><h3>How to use it</h3><p>Follow the five steps in order, or jump to the one you need. Your answers are saved in this browser, so you can come back and change them at any time.</p></div>
+</div></section>
+<section class="block"><div class="bhead"><h2>Try an example person</h2><p>Load a ready-made profile to see how the recommendations change.</p></div><div class="where" id="personas"></div></section>
+<section class="block"><div class="bhead"><h2>The decision path</h2><p>Five steps, then compare your shortlist and check the sources.</p></div><ol class="path" id="pathList"></ol></section>
+<section class="block"><div class="split">
+<div class="panel">
+<h2 id="sampTitle" style="font-size:1.25rem">Top matches for the current profile</h2>
 <p class="small mut" id="sampLine"></p>
 <div id="sampList"></div>
 </div>
-</div>
-<div><div class="fig" id="map0"><svg role="img" aria-label="Route map of career pathways"></svg></div></div>
+<div class="panel"><h2 style="font-size:1.25rem">Your route map</h2><p class="small mut">Your degree is the origin; Bangladesh (green) and abroad (blue) branch out from it.</p><div class="fig" id="map0"><svg role="img" aria-label="Route map of career pathways"></svg></div></div>
 </div></section>
+</div>
+</section>
 
-<section data-v="education" class="band"><div class="wrap split">
+<section data-v="education" class="view">
+<div class="pagehero"><header class="phead"><span class="tile lg" data-icon="education"></span><span class="eyebrow">Step 01 · Education</span><h1 tabindex="-1">Your education, now and next</h1></header><p class="lede">Eligibility is checked against what you hold today, what you will hold when your current degree ends, and what you plan to study.</p></div>
+<div class="split">
 <div>
-<h2>Your education, now and next</h2>
-<p class="mut">Eligibility is checked against what you hold today, what you will hold when your current degree ends, and what you plan to study.</p>
 <div class="row2">
 <div><label class="f" for="lv">Highest qualification</label><select id="lv"></select></div>
 <div><label class="f" for="disc">Discipline</label><select id="disc"></select></div>
@@ -210,53 +443,52 @@ footer{border-top:1px solid var(--ln);font-size:14px;color:var(--mut)}
 </div>
 <label class="f">Already have</label>
 <div class="seg" id="certs"></div>
-<div class="acts"><a class="btn" href="#start">Back</a><a class="btn pri" href="#destination">Next: destination</a></div>
 </div>
 <aside class="side sticky"><div class="panel"><h3>Your route so far</h3><div class="fig" id="map1"><svg role="img" aria-label="Your route map"></svg></div><div class="funnel" id="fun1"></div></div></aside>
-</div></section>
+</div>
+</section>
 
-<section data-v="destination" class="band"><div class="wrap split">
+<section data-v="destination" class="view">
+<div class="pagehero"><header class="phead"><span class="tile lg" data-icon="destination"></span><span class="eyebrow">Step 02 · Destination</span><h1 tabindex="-1">Where do you want to build your career?</h1></header><p class="lede">Bangladesh and abroad are kept as separate branches. Exploring both lets you compare them side by side at the end.</p></div>
+<div class="split">
 <div>
-<h2>Where do you want to build your career?</h2>
-<p class="mut">Bangladesh and abroad are kept as separate branches. Exploring both lets you compare them side by side at the end.</p>
 <div class="cards" id="regions"></div>
 <div id="ctyBox"><label class="f">Countries to include <span class="mut small">(none selected means all)</span></label><div class="seg" id="ctys"></div></div>
-<div class="acts"><a class="btn" href="#education">Back</a><a class="btn pri" href="#sectors">Next: sectors</a></div>
 </div>
 <aside class="side sticky"><div class="panel"><h3>Your route so far</h3><div class="fig" id="map2"><svg role="img" aria-label="Your route map"></svg></div><div class="funnel" id="fun2"></div></div></aside>
-</div></section>
+</div>
+</section>
 
-<section data-v="sectors" class="band"><div class="wrap split">
+<section data-v="sectors" class="view">
+<div class="pagehero"><header class="phead"><span class="tile lg" data-icon="sectors"></span><span class="eyebrow">Step 03 · Sectors</span><h1 tabindex="-1">Which sectors should we explore?</h1></header><p class="lede">Government, private and academic paths stay separate. Pick any combination; the counts show how many careers you can enter now.</p></div>
+<div class="split">
 <div>
-<h2>Which sectors should we explore?</h2>
-<p class="mut">Government, private and academic paths stay separate. Pick any combination; the counts show how many careers you can enter now.</p>
 <div id="sectBox"></div>
-<div class="acts"><a class="btn" href="#destination">Back</a><a class="btn pri" href="#priorities">Next: priorities</a></div>
 </div>
 <aside class="side sticky"><div class="panel"><h3>Your route so far</h3><div class="fig" id="map3"><svg role="img" aria-label="Your route map"></svg></div><div class="funnel" id="fun3"></div></div></aside>
-</div></section>
+</div>
+</section>
 
-<section data-v="priorities" class="band"><div class="wrap split">
+<section data-v="priorities" class="view">
+<div class="pagehero"><header class="phead"><span class="tile lg" data-icon="priorities"></span><span class="eyebrow">Step 04 · Priorities</span><h1 tabindex="-1">What matters most to you?</h1></header><p class="lede">Set each factor from 0 (ignore) to 5 (essential). Start from a profile like yours if it helps.</p></div>
+<div class="split">
 <div>
-<h2>What matters most to you?</h2>
-<p class="mut">Set each factor from 0 (ignore) to 5 (essential). Start from a profile like yours if it helps.</p>
 <div class="seg" id="presets"></div>
 <div id="sliders" style="margin-top:14px"></div>
 <label class="f">Fields that interest you</label>
 <div class="seg" id="ints"></div>
-<div class="acts"><a class="btn" href="#sectors">Back</a><a class="btn pri" href="#results">See my recommendations</a></div>
 </div>
 <aside class="side sticky"><div class="panel"><h3>Leading right now</h3><p class="small mut">Updates as you move the sliders.</p><div id="live"></div></div></aside>
-</div></section>
+</div>
+</section>
 
-<section data-v="results" class="band"><div class="wrap">
-<h2 id="resTitle">Your recommendations</h2>
-<p class="mut" id="resSub"></p>
+<section data-v="results" class="view">
+<div class="pagehero"><header class="phead"><span class="tile lg" data-icon="results"></span><span class="eyebrow">Step 05 · Results</span><h1 tabindex="-1" id="resTitle">Your recommendations</h1></header><p class="lede" id="resSub"></p></div>
 <div class="filt" role="group" aria-label="Filter results"><button class="chip" data-act="rf" data-k="all">All</button><button class="chip" data-act="rf" data-k="bd">Bangladesh</button><button class="chip ab" data-act="rf" data-k="ab">Abroad</button><button class="chip" data-act="rf" data-k="now">Eligible now only</button><button class="btn sm" id="copysum" data-act="copysum">Copy shortlist summary</button></div>
 <div class="best" id="best"></div>
 <div class="split" style="margin-top:20px">
 <div>
-<div class="panel" style="padding:14px"><h3>Your pathway tree</h3><p class="small mut" style="margin:-4px 0 8px">Top three matches in each sector. Select a career for details.</p><div class="leg"><span><i style="background:var(--g)"></i>Eligible now</span><span><i style="background:color-mix(in srgb,var(--g) 50%,var(--bg))"></i>On completing current degree</span><span><i style="background:var(--b)"></i>After your planned degree</span><span><i style="background:var(--r)"></i>Needs more qualifications</span></div><div class="scroll"><div class="fig" id="tree" style="min-width:620px"><svg role="img" aria-label="Pathway tree"></svg></div></div></div>
+<div class="panel"><h2 style="font-size:1.2rem">Your pathway tree</h2><p class="small mut" style="margin:-4px 0 8px">Top three matches in each sector. Select a career for details.</p><div class="leg"><span><i style="background:var(--g)"></i>Eligible now</span><span><i style="background:color-mix(in srgb,var(--g) 50%,var(--bg))"></i>On completing current degree</span><span><i style="background:var(--b)"></i>After your planned degree</span><span><i style="background:var(--r)"></i>Needs more qualifications</span></div><div class="scroll"><div class="fig" id="tree" style="min-width:620px"><svg role="img" aria-label="Pathway tree"></svg></div></div></div>
 <div id="tiers"></div>
 </div>
 <aside class="side sticky">
@@ -266,11 +498,10 @@ footer{border-top:1px solid var(--ln);font-size:14px;color:var(--mut)}
 <div id="wiOut" style="margin-top:12px"></div></div>
 </aside>
 </div>
-</div></section>
+</section>
 
-<section data-v="compare" class="band"><div class="wrap">
-<h2>Compare careers side by side</h2>
-<p class="mut">Choose two to four careers. Scores are 1 to 5 ratings; money is an illustrative single-person monthly budget converted to taka.</p>
+<section data-v="compare" class="view">
+<div class="pagehero"><header class="phead"><span class="tile lg" data-icon="compare"></span><span class="eyebrow">Tool · Compare</span><h1 tabindex="-1">Compare careers side by side</h1></header><p class="lede">Choose two to four careers. Scores are 1 to 5 ratings; money is an illustrative single-person monthly budget converted to taka.</p></div>
 <label class="f" for="addc">Add a career</label>
 <div class="row2" style="max-width:720px"><select id="addc"></select><div class="seg"><button class="btn" data-act="addc">Add to comparison</button><button class="btn" data-act="clrc">Clear</button></div></div>
 <div class="pick" id="cpick"></div>
@@ -278,23 +509,22 @@ footer{border-top:1px solid var(--ln);font-size:14px;color:var(--mut)}
 <div class="panel"><h3>Profile shape</h3><div class="leg" id="rleg"></div><div class="fig" id="radar" style="min-height:360px"><svg role="img" aria-label="Radar comparison"></svg></div></div>
 <div class="panel"><h3 id="fintitle">Estimated monthly savings (midpoint)</h3><p class="small mut">Gross pay, minus estimated tax, minus typical single-person living costs. All figures are rough estimates.</p><div class="bars" id="fbars"></div></div>
 </div>
-<div class="scroll" style="margin-top:22px"><table class="cmp" id="ctab"></table></div>
-</div></section>
+<div class="tbl" style="margin-top:22px"><table class="cmp" id="ctab"></table></div>
+</section>
 
-<section data-v="database" class="band"><div class="wrap">
-<h2>Data, sources and references</h2>
-<p class="mut">Every career is one record with the same fields, so new countries, sectors and professions can be added without changing the planner.</p>
+<section data-v="database" class="view">
+<div class="pagehero"><header class="phead"><span class="tile lg" data-icon="database"></span><span class="eyebrow">Reference · Data</span><h1 tabindex="-1">Data, sources and references</h1></header><p class="lede">Every career is one record with the same fields, so new countries, sectors and professions can be added without changing the planner.</p></div>
 <div class="note"><b>How to read the figures.</b> Pay-scale figures, eligibility rules, scholarship and stipend rates, the EU Blue Card threshold and official overseas wage data were checked on 3 December 2026 (log below). Salaries marked <span class="tag est">estimate</span> are still rough market ranges, and the 1–5 ratings are editorial judgements. Rules change: confirm with the linked official source before you decide.</div>
 <div class="split">
 <div>
 <h3>Exchange rates used for comparisons</h3>
 <p class="small mut">Bangladesh Bank rates of 28 Nov 2026 for USD, EUR and GBP; AED from its US dollar peg; CAD, AUD, SGD and JPY are estimates. Replace them with today’s rates.</p>
 <div id="fx" class="row2"></div>
-<h3 style="margin-top:26px">National Pay Scale 2026, monthly basic (taka)</h3><p class="small mut">Effective 1 July 2026, phased in over three steps to 1 July 2027 (reported: 40% of the increase from Jul–Dec 2026). Where only one figure is shown, only the starting basic was reported.</p>
-<div class="scroll"><table><thead><tr><th>Grade</th><th class="n">2026 basic</th><th class="n">2015 basic</th><th>Example posts</th></tr></thead><tbody id="ps"></tbody></table></div>
-<h3 style="margin-top:22px">Which pay order applies</h3><p class="small">Besides the main Service (Pay and Allowances) Order, 2026, the government issued separate 2026 pay orders for autonomous and state-owned organisations, for banks, insurance and financial institutions, and for the police and Border Guard Bangladesh. The judiciary and defence services are paid under separate rules. Each career’s detail page names the order that applies. Bank and autonomous-body orders are not reproduced here: see the Bangladesh Gazette.</p>
+<h3 class="h3m" style="margin-top:26px">National Pay Scale 2026, monthly basic (taka)</h3><p class="small mut">Effective 1 July 2026, phased in over three steps to 1 July 2027 (reported: 40% of the increase from Jul–Dec 2026). Where only one figure is shown, only the starting basic was reported.</p>
+<div class="tbl"><table><thead><tr><th>Grade</th><th class="n">2026 basic</th><th class="n">2015 basic</th><th>Example posts</th></tr></thead><tbody id="ps"></tbody></table></div>
+<h3 class="h3m" style="margin-top:22px">Which pay order applies</h3><p class="small">Besides the main Service (Pay and Allowances) Order, 2026, the government issued separate 2026 pay orders for autonomous and state-owned organisations, for banks, insurance and financial institutions, and for the police and Border Guard Bangladesh. The judiciary and defence services are paid under separate rules. Each career’s detail page names the order that applies. Bank and autonomous-body orders are not reproduced here: see the Bangladesh Gazette.</p>
 <p class="small mut">Above Grade 1: Senior Secretary ৳1,64,000; Cabinet Secretary and Principal Secretary ৳1,72,000 (2015: ৳82,000 and ৳86,000). Grade 10 and grades 12–19 were not confirmed in the sources checked; see the gazette at <a href="https://mof.gov.bd">mof.gov.bd</a>.</p>
-<h3 style="margin-top:26px">Warrant of Precedence</h3>
+<h3 class="h3m" style="margin-top:26px">Warrant of Precedence</h3>
 <p class="small">The Warrant of Precedence, issued by the Cabinet Division, sets protocol order for constitutional office holders and senior officials. The planner only cites it for careers whose senior posts it lists (for example Secretaries, District and Sessions Judges, public university Vice-Chancellors). It is not a ranking of government jobs, and entry-level posts do not appear in it. See <a href="https://cabinet.gov.bd">cabinet.gov.bd</a>.</p>
 </div>
 <div>
@@ -303,7 +533,7 @@ footer{border-top:1px solid var(--ln);font-size:14px;color:var(--mut)}
 <textarea id="jsonIn" spellcheck="false" aria-label="Career records JSON"></textarea>
 <div class="acts" style="margin-top:10px"><button class="btn pri" data-act="addjson">Add records</button><button class="btn" data-act="copydb">Copy full database</button><button class="btn" data-act="clrjson">Remove my records</button></div>
 <p class="small" id="jsonMsg"></p>
-<h3 style="margin-top:26px">Move or share your profile</h3>
+<h3 class="h3m" style="margin-top:26px">Move or share your profile</h3>
 <p class="small mut">Copy your answers as a code to send to a parent, teacher or mentor, or to open the planner on another device. Paste a code below to load it.</p>
 <div class="acts" style="margin-top:6px"><button class="btn" data-act="copyprof">Copy my profile code</button></div>
 <textarea id="profIn" spellcheck="false" aria-label="Profile code" style="min-height:90px;margin-top:10px" placeholder="Paste a profile code here"></textarea>
@@ -311,13 +541,16 @@ footer{border-top:1px solid var(--ln);font-size:14px;color:var(--mut)}
 <p class="small" id="profMsg"></p>
 </div>
 </div>
-<h3 style="margin-top:28px">Verification log, 3 December 2026</h3><p class="small mut">Checked through web searches of official pages and national news reports. The gazette PDFs themselves could not be opened from this environment, so pay-scale figures rest on consistent reports in several outlets.</p><div class="scroll"><table><thead><tr><th>Item</th><th>Result</th><th>Source</th></tr></thead><tbody><tr><td>National Pay Scale 2026 approved; effective 1 July 2026, phased to July 2027</td><td><span class="tag">Updated</span></td><td><a href="https://www.tbsnews.net/bangladesh/gazette-issued-national-pay-scale-2026-1547116" target="_blank" rel="noopener">Gazette reported by TBS; The Daily Star</a></td></tr><tr><td>Grade 9 basic ৳22,000 → ৳44,000; Grade 1 ৳1,56,000; Senior Secretary ৳1,64,000; Cabinet Secretary ৳1,72,000</td><td><span class="tag">Updated</span></td><td><a href="https://www.thedailystar.net/news/governance/news/govt-approves-national-pay-scale-2026-4261321" target="_blank" rel="noopener">The Daily Star; bdnews24</a></td></tr><tr><td>Judicial Service excluded from the 2026 scale; separate judicial pay scale</td><td><span class="tag gap">Updated, figure still estimated</span></td><td><a href="https://thefinancialexpress.com.bd/national/gazette-issued-on-new-pay-scale-effective-from-july" target="_blank" rel="noopener">UNB; Financial Express</a></td></tr><tr><td>BCS maximum age 32; no limit on attempts (rules amended from 27 Nov 2024)</td><td><span class="tag">Corrected</span></td><td><a href="https://en.prothomalo.com/youth/employment/ns99wblvos" target="_blank" rel="noopener">Prothom Alo; Dhaka Tribune</a></td></tr><tr><td>Warrant of Precedence: District Judges' position (2015 judgment vs 2020 revision)</td><td><span class="tag gap">Flagged as disputed</span></td><td><a href="https://en.banglapedia.org/index.php/Warrant_of_Precedence" target="_blank" rel="noopener">Banglapedia; Wikipedia summary</a></td></tr><tr><td>Exchange rates (USD 124.75, EUR 136.89, GBP 163.61, 28 Nov 2026)</td><td><span class="tag">Updated</span></td><td><a href="https://www.bb.org.bd/en/index.php/econdata/exchangerate" target="_blank" rel="noopener">Bangladesh Bank</a></td></tr><tr><td>EU Blue Card 2026: €50,700; €45,934.20 reduced</td><td><span class="tag">Confirmed</span></td><td><a href="https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card" target="_blank" rel="noopener">Federal Employment Agency; EY</a></td></tr><tr><td>German engineer pay (entry ~€50,500/yr; civil median €6,038/mo)</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.ingenieur.de/karriere/gehalt/einstiegsgehalt-fuer-ingenieure-diese-6-faktoren-machen-den-unterschied/" target="_blank" rel="noopener">ingenieur.de citing Entgeltatlas</a></td></tr><tr><td>Canada civil engineer wages, Ontario</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.jobbank.gc.ca/wagereport/occupation/22375" target="_blank" rel="noopener">Job Bank</a></td></tr><tr><td>Australia civil engineering professionals median $2,217/week</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations/2332-civil-engineering-professionals" target="_blank" rel="noopener">Jobs and Skills Australia</a></td></tr><tr><td>Erasmus Mundus €1,400 a month</td><td><span class="tag">Confirmed</span></td><td><a href="https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters" target="_blank" rel="noopener">European Commission (Erasmus+)</a></td></tr><tr><td>NIH NRSA FY2026: predoc $29,364; postdoc year 0 $63,480</td><td><span class="tag">Updated</span></td><td><a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-044.html" target="_blank" rel="noopener">NIH notice NOT-OD-26-044</a></td></tr><tr><td>UKRI minimum PhD stipend £20,780 → £21,805 from Oct 2026</td><td><span class="tag">Added</span></td><td><a href="https://www.ukri.org/apply-for-funding/studentships-and-doctoral-training/get-a-studentship-to-fund-your-doctorate/" target="_blank" rel="noopener">UKRI</a></td></tr><tr><td>US postsecondary teachers median $85,330 (May 2025)</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm" target="_blank" rel="noopener">US BLS</a></td></tr><tr><td>Separate 2026 pay orders for autonomous and state-owned bodies, for banks, insurance and financial institutions, and for police and BGB</td><td><span class="tag">Confirmed by reports</span></td><td><a href="https://thefinancialexpress.com.bd/home/gazette-issued-on-new-pay-scale-effective-from-july" target="_blank" rel="noopener">Financial Express; TBS</a></td></tr><tr><td>Maximum entry age 32 for direct recruitment to government jobs</td><td><span class="tag">Confirmed</span></td><td><a href="https://thefinancialexpress.com.bd/economy/age-limit-for-govt-job-entry-rises-up-to-32-yrs" target="_blank" rel="noopener">Financial Express</a></td></tr><tr><td>Careers added 3 Dec 2026 (doctor in Bangladesh, UK and US; advocate; remote work; MBA; architect; armed forces; diploma engineer; pharmacist; nurse; journalist; school teacher; Japan): requirements and pay from general knowledge</td><td><span class="tag gap">Not verified yet</span></td><td>—</td></tr><tr><td>Private-sector Bangladesh salaries, Gulf, UK tech and finance pay, Bangladesh Bank and state-company pay</td><td><span class="tag gap">Not verified: no official source publishes these</span></td><td>—</td></tr></tbody></table></div>
-<h3 style="margin-top:28px">All careers in the database</h3><label class="f" for="dbq">Search careers</label><input type="text" id="dbq" placeholder="Name, sector or country" style="max-width:420px">
-<div class="scroll"><table><thead><tr><th>Career</th><th>Branch</th><th>Minimum</th><th>Reliability</th><th>Verified</th><th>Official sources</th></tr></thead><tbody id="dbt"></tbody></table></div>
-</div></section>
-</main>
+<h3 class="h3m" style="margin-top:28px">Verification log, 3 December 2026</h3><p class="small mut">Checked through web searches of official pages and national news reports. The gazette PDFs themselves could not be opened from this environment, so pay-scale figures rest on consistent reports in several outlets.</p><div class="tbl"><table><thead><tr><th>Item</th><th>Result</th><th>Source</th></tr></thead><tbody><tr><td>National Pay Scale 2026 approved; effective 1 July 2026, phased to July 2027</td><td><span class="tag">Updated</span></td><td><a href="https://www.tbsnews.net/bangladesh/gazette-issued-national-pay-scale-2026-1547116" target="_blank" rel="noopener">Gazette reported by TBS; The Daily Star</a></td></tr><tr><td>Grade 9 basic ৳22,000 → ৳44,000; Grade 1 ৳1,56,000; Senior Secretary ৳1,64,000; Cabinet Secretary ৳1,72,000</td><td><span class="tag">Updated</span></td><td><a href="https://www.thedailystar.net/news/governance/news/govt-approves-national-pay-scale-2026-4261321" target="_blank" rel="noopener">The Daily Star; bdnews24</a></td></tr><tr><td>Judicial Service excluded from the 2026 scale; separate judicial pay scale</td><td><span class="tag gap">Updated, figure still estimated</span></td><td><a href="https://thefinancialexpress.com.bd/national/gazette-issued-on-new-pay-scale-effective-from-july" target="_blank" rel="noopener">UNB; Financial Express</a></td></tr><tr><td>BCS maximum age 32; no limit on attempts (rules amended from 27 Nov 2024)</td><td><span class="tag">Corrected</span></td><td><a href="https://en.prothomalo.com/youth/employment/ns99wblvos" target="_blank" rel="noopener">Prothom Alo; Dhaka Tribune</a></td></tr><tr><td>Warrant of Precedence: District Judges' position (2015 judgment vs 2020 revision)</td><td><span class="tag gap">Flagged as disputed</span></td><td><a href="https://en.banglapedia.org/index.php/Warrant_of_Precedence" target="_blank" rel="noopener">Banglapedia; Wikipedia summary</a></td></tr><tr><td>Exchange rates (USD 124.75, EUR 136.89, GBP 163.61, 28 Nov 2026)</td><td><span class="tag">Updated</span></td><td><a href="https://www.bb.org.bd/en/index.php/econdata/exchangerate" target="_blank" rel="noopener">Bangladesh Bank</a></td></tr><tr><td>EU Blue Card 2026: €50,700; €45,934.20 reduced</td><td><span class="tag">Confirmed</span></td><td><a href="https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card" target="_blank" rel="noopener">Federal Employment Agency; EY</a></td></tr><tr><td>German engineer pay (entry ~€50,500/yr; civil median €6,038/mo)</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.ingenieur.de/karriere/gehalt/einstiegsgehalt-fuer-ingenieure-diese-6-faktoren-machen-den-unterschied/" target="_blank" rel="noopener">ingenieur.de citing Entgeltatlas</a></td></tr><tr><td>Canada civil engineer wages, Ontario</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.jobbank.gc.ca/wagereport/occupation/22375" target="_blank" rel="noopener">Job Bank</a></td></tr><tr><td>Australia civil engineering professionals median $2,217/week</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations/2332-civil-engineering-professionals" target="_blank" rel="noopener">Jobs and Skills Australia</a></td></tr><tr><td>Erasmus Mundus €1,400 a month</td><td><span class="tag">Confirmed</span></td><td><a href="https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters" target="_blank" rel="noopener">European Commission (Erasmus+)</a></td></tr><tr><td>NIH NRSA FY2026: predoc $29,364; postdoc year 0 $63,480</td><td><span class="tag">Updated</span></td><td><a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-044.html" target="_blank" rel="noopener">NIH notice NOT-OD-26-044</a></td></tr><tr><td>UKRI minimum PhD stipend £20,780 → £21,805 from Oct 2026</td><td><span class="tag">Added</span></td><td><a href="https://www.ukri.org/apply-for-funding/studentships-and-doctoral-training/get-a-studentship-to-fund-your-doctorate/" target="_blank" rel="noopener">UKRI</a></td></tr><tr><td>US postsecondary teachers median $85,330 (May 2025)</td><td><span class="tag">Confirmed range</span></td><td><a href="https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm" target="_blank" rel="noopener">US BLS</a></td></tr><tr><td>Separate 2026 pay orders for autonomous and state-owned bodies, for banks, insurance and financial institutions, and for police and BGB</td><td><span class="tag">Confirmed by reports</span></td><td><a href="https://thefinancialexpress.com.bd/home/gazette-issued-on-new-pay-scale-effective-from-july" target="_blank" rel="noopener">Financial Express; TBS</a></td></tr><tr><td>Maximum entry age 32 for direct recruitment to government jobs</td><td><span class="tag">Confirmed</span></td><td><a href="https://thefinancialexpress.com.bd/economy/age-limit-for-govt-job-entry-rises-up-to-32-yrs" target="_blank" rel="noopener">Financial Express</a></td></tr><tr><td>Careers added 3 Dec 2026 (doctor in Bangladesh, UK and US; advocate; remote work; MBA; architect; armed forces; diploma engineer; pharmacist; nurse; journalist; school teacher; Japan): requirements and pay from general knowledge</td><td><span class="tag gap">Not verified yet</span></td><td>—</td></tr><tr><td>Private-sector Bangladesh salaries, Gulf, UK tech and finance pay, Bangladesh Bank and state-company pay</td><td><span class="tag gap">Not verified: no official source publishes these</span></td><td>—</td></tr></tbody></table></div>
+<h3 class="h3m" style="margin-top:28px">All careers in the database</h3><label class="f" for="dbq">Search careers</label><input type="text" id="dbq" placeholder="Name, sector or country" style="max-width:420px">
+<div class="tbl"><table><thead><tr><th>Career</th><th>Branch</th><th>Minimum</th><th>Reliability</th><th>Verified</th><th>Official sources</th></tr></thead><tbody id="dbt"></tbody></table></div>
+</section>
+<div id="pager"></div>
+<footer class="sitefoot"><div><b>Kareerium</b><p>A career decision guide for Bangladesh and abroad.</p></div><div><p>This planner gives guidance, not guarantees. Recruitment rules, salaries and visa policies change often: confirm every requirement with the official source before applying.</p><p>Your answers stay in this browser. <button class="btn sm" data-act="reset" style="margin-left:6px">Reset to example profile</button></p></div></footer>
+</div></main>
+</div>
 
-<footer class="band"><div class="wrap">This planner gives guidance, not guarantees. Recruitment rules, salaries and visa policies change often: confirm every requirement with the official source before applying. Your answers stay in this browser. <button class="btn sm" data-act="reset" style="margin-left:8px">Reset to example profile</button></div></footer>
+
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -535,7 +768,45 @@ const place=c=>reg(c)==='bd'?'Bangladesh':c.ct.map(x=>CT[x]||x).join(', ');
 
 /* Views */
 const VIEWS=[['start','Start'],['education','Education'],['destination','Destination'],['sectors','Sectors'],['priorities','Priorities'],['results','Results'],['compare','Compare'],['database','Data']];
-$('#steps').innerHTML=VIEWS.map(([h,l],i)=>`<a href="#${h}" data-h="${h}"><b>${i+1}</b>${l}</a>`).join('');
+const ICON={
+ start:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
+ education:"M2 9.5l10-5 10 5-10 5zM6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15",
+ destination:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3.5 9h17M3.5 15h17M12 3c-2.6 2.6-3.6 5.6-3.6 9s1 6.4 3.6 9M12 3c2.6 2.6 3.6 5.6 3.6 9s-1 6.4-3.6 9",
+ sectors:"M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M9 12h.01M15 12h.01",
+ priorities:"M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4",
+ results:"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3",
+ compare:"M4 20V10M10 20V4M16 20v-7M22 20H2",
+ database:"M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+ search:"M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4",
+ play:"M8 5l11 7-11 7z",
+ person:"M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM4 21c0-4 3.6-7 8-7s8 3 8 7",
+ moon:"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
+ sun:"M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+ auto:"M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"
+};
+const icon=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const cvar=id=>`--c:var(--c-${id})`;
+const NAVSUB={start:'Start here',education:'Step 01',destination:'Step 02',sectors:'Step 03',priorities:'Step 04',results:'Step 05',compare:'Tool',database:'Reference'};
+const NAVSUM={education:'Your qualification now, when your current degree ends, and what you plan next.',destination:'Bangladesh, abroad or both, and which countries.',sectors:'Government, private and academic paths, kept separate.',priorities:'Ten factors from job security to AI resilience, weighted by you.',results:'Ranked careers grouped by when you become eligible, with a pathway tree and a what-if simulator.',compare:'Up to four careers side by side, with ratings, money and roadmaps.',database:'Pay scales, exchange rates, verification log and every career record.'};
+document.querySelectorAll('[data-icon]').forEach(e=>{if(e.classList.contains('tile')){e.innerHTML=icon(e.dataset.icon);e.removeAttribute('data-icon')}else e.outerHTML=icon(e.dataset.icon)});
+document.querySelectorAll('section[data-v]').forEach(e=>e.style.setProperty('--c',`var(--c-${e.dataset.v})`));
+function navProg(h){
+ if(h==='sectors')return [S.sects.length+'/'+Object.keys(SEC).length,S.sects.length>0];
+ if(h==='results'){const n=results(S).filter(r=>r.e.t==='now').length;return [n+' now',n>0]}
+ if(h==='compare')return [S.cmp.length+'/4',S.cmp.length>1];
+ return null;
+}
+function renderNav(cur){
+ const item=([h,l])=>{const p=navProg(h);return `<li><a href="#${h}" style="${cvar(h)}" ${h===cur?'aria-current="page"':''}><span class="tile">${icon(h)}</span><span>${h==='start'?'Overview':l}<span class="sub">${NAVSUB[h]}</span></span>${p?`<span class="prog${p[1]?' done':''}">${p[0]}</span>`:'<span></span>'}</a></li>`};
+ $('#nav').innerHTML=VIEWS.slice(0,6).map(item).join('');
+ $('#nav2').innerHTML=VIEWS.slice(6).map(item).join('');
+ $('#chips').innerHTML=VIEWS.map(([h,l])=>`<a href="#${h}" style="${cvar(h)}" ${h===cur?'aria-current="page"':''}>${icon(h)}${h==='start'?'Overview':l}</a>`).join('');
+}
+function pager(v){
+ const i=VIEWS.findIndex(x=>x[0]===v),p=VIEWS[i-1],n=VIEWS[i+1];
+ const lab=(x,k)=>(k<=5&&k>=1?'Step '+k+': ':'')+(x[0]==='start'?'Overview':x[1]);
+ $('#pager').innerHTML=v==='start'?'':`<nav class="pager" aria-label="Previous and next step">${p?`<a href="#${p[0]}"><small>← Previous</small>${lab(p,i-1)}</a>`:'<span></span>'}${n?`<a class="next" href="#${n[0]}"><small>Next →</small>${n[0]==='results'?'See my recommendations':lab(n,i+1)}</a>`:''}</nav>`;
+}
 const opt=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${esc(k)}"${String(k)===String(v)?' selected':''}>${esc(l)}</option>`).join('');
 const pressed=b=>b?'true':'false';
 function formEdu(){
@@ -557,7 +828,7 @@ function formWhere(){
 }
 function formSect(){
  const regs=S.region==='both'?['bd','ab']:[S.region];const all=DB().map(c=>({c,e:elig(c,S)}));
- $('#sectBox').innerHTML=regs.map(r=>`<h3 style="margin-top:20px;color:var(--${r==='bd'?'g':'b'})">${r==='bd'?'Bangladesh':'Abroad'}</h3><div class="cards">`+Object.entries(SEC).filter(([,v])=>v[1]===r).map(([k,v])=>{const xs=all.filter(x=>x.c.s===k&&(r==='bd'||!S.ctys.length||x.c.ct.some(y=>S.ctys.includes(y))));const n=xs.filter(x=>x.e.t==='now').length;return `<button class="card${r==='ab'?' ab':''}" data-act="sect" data-k="${k}" aria-pressed="${pressed(S.sects.includes(k))}"><strong>${esc(v[0])}</strong><span class="mut">${esc(v[2])}</span><span class="small"><b>${xs.length}</b> careers · <b>${n}</b> eligible now</span></button>`}).join('')+'</div>').join('')+(S.sects.includes('bd-pub')&&regs.includes('bd')?`<div class="info">Government careers are compared using the National Pay Scale grade at entry. The Warrant of Precedence is cited only for careers whose senior posts it lists; it is not a ranking of government jobs. See the Data page for the pay-scale table.</div>`:'');
+ $('#sectBox').innerHTML=regs.map(r=>`<h3 class="h3m" style="margin-top:20px;color:var(--${r==='bd'?'g':'b'})">${r==='bd'?'Bangladesh':'Abroad'}</h3><div class="cards">`+Object.entries(SEC).filter(([,v])=>v[1]===r).map(([k,v])=>{const xs=all.filter(x=>x.c.s===k&&(r==='bd'||!S.ctys.length||x.c.ct.some(y=>S.ctys.includes(y))));const n=xs.filter(x=>x.e.t==='now').length;return `<button class="card${r==='ab'?' ab':''}" data-act="sect" data-k="${k}" aria-pressed="${pressed(S.sects.includes(k))}"><strong>${esc(v[0])}</strong><span class="mut">${esc(v[2])}</span><span class="small"><b>${xs.length}</b> careers · <b>${n}</b> eligible now</span></button>`}).join('')+'</div>').join('')+(S.sects.includes('bd-pub')&&regs.includes('bd')?`<div class="info">Government careers are compared using the National Pay Scale grade at entry. The Warrant of Precedence is cited only for careers whose senior posts it lists; it is not a ranking of government jobs. See the Data page for the pay-scale table.</div>`:'');
 }
 function sliders(el,id){
  el.innerHTML=F.map(([k,l])=>`<div class="sl"><span>${esc(l)}</span><input type="range" min="0" max="5" step="1" id="${id}-${k}" data-w="${k}" value="${S.w[k]}" style="--p:${S.w[k]*20}%" aria-label="${esc(l)}"><output>${S.w[k]}</output></div>`).join('');
@@ -720,11 +991,11 @@ function detail(id){
  ${c.minGrade&&S.grade<c.minGrade?`<div class="note">Recruitment for this career usually expects stronger academic results than you entered. Check the circular.</div>`:''}
 <div class="two">
  <div><h3>How it scores for you</h3>${F.map(([k,l])=>`<div class="fb"><span>${esc(l)}</span><i><b style="width:${val(c,k,S)*20}%;background:${col};opacity:${.35+(S.w[k]||0)*.13}"></b></i><span>${val(c,k,S)}/5 ×${S.w[k]}</span></div>`).join('')}<p class="small mut">Bar opacity shows how much you weight each factor. Ratings are editorial judgements.</p></div>
- <div><h3>Money, illustrated</h3><div class="scroll"><table>${(()=>{const bd=c.cur==='BDT',R=[['Estimated gross salary',rng(m.lo,m.hi,c.cur),rng(m.lo*m.r,m.hi*m.r,'BDT')],[`Estimated take-home pay (about ${Math.round((+c.tx||0)*100)}% tax and contributions)`,rng(m.netLo,m.netHi,c.cur),rng(m.netLo*m.r,m.netHi*m.r,'BDT')],['Typical living costs, '+lname(c),cur(m.live,c.cur),tk(m.liveB)],['Estimated monthly savings',rng(m.saveLo,m.saveHi,c.cur),rng(m.saveLo*m.r,m.saveHi*m.r,'BDT')]];return `<thead><tr><th>Per month</th>${bd?'<th class="n">Taka</th>':`<th class="n">${esc(c.cur)}</th><th class="n">In taka</th>`}</tr></thead><tbody>`+R.map((x,k)=>{const b=k===3?['<b>','</b>']:['',''];return `<tr><td>${b[0]}${esc(x[0])}${b[1]}</td><td class="n">${b[0]}${x[1]}${b[1]}</td>${bd?'':`<td class="n">${b[0]}${x[2]}${b[1]}</td>`}</tr>`}).join('')+'</tbody>'})()}</table></div><p class="small mut">${esc(c.basis)} Tax is an approximate effective rate for a single person.</p></div>
+ <div><h3>Money, illustrated</h3><div class="tbl"><table>${(()=>{const bd=c.cur==='BDT',R=[['Estimated gross salary',rng(m.lo,m.hi,c.cur),rng(m.lo*m.r,m.hi*m.r,'BDT')],[`Estimated take-home pay (about ${Math.round((+c.tx||0)*100)}% tax and contributions)`,rng(m.netLo,m.netHi,c.cur),rng(m.netLo*m.r,m.netHi*m.r,'BDT')],['Typical living costs, '+lname(c),cur(m.live,c.cur),tk(m.liveB)],['Estimated monthly savings',rng(m.saveLo,m.saveHi,c.cur),rng(m.saveLo*m.r,m.saveHi*m.r,'BDT')]];return `<thead><tr><th>Per month</th>${bd?'<th class="n">Taka</th>':`<th class="n">${esc(c.cur)}</th><th class="n">In taka</th>`}</tr></thead><tbody>`+R.map((x,k)=>{const b=k===3?['<b>','</b>']:['',''];return `<tr><td>${b[0]}${esc(x[0])}${b[1]}</td><td class="n">${b[0]}${x[1]}${b[1]}</td>${bd?'':`<td class="n">${b[0]}${x[2]}${b[1]}</td>`}</tr>`}).join('')+'</tbody>'})()}</table></div><p class="small mut">${esc(c.basis)} Tax is an approximate effective rate for a single person.</p></div>
  </div>
  <div class="kv"><div><h4>Minimum qualifications</h4><p>${esc(c.quals||LV[c.lv])}</p></div><div><h4>Recruitment and selection</h4><p>${esc(c.proc)}</p></div>${c.grade?`<div><h4>Grade and progression</h4><p>${esc(c.grade)}</p></div>`:''}${c.wop?`<div><h4>Warrant of Precedence</h4><p>${esc(c.wop)}</p></div>`:''}${c.po?`<div><h4>Pay order</h4><p>${esc(PO[c.po])}</p></div>`:''}${c.maxAge?`<div><h4>Age limit</h4><p>Usually ${c.maxAge} or under at the application deadline${c.id==='armed'?' (approximate; the long-course circular sets the exact range)':' for direct recruitment'}; check each circular.</p></div>`:''}<div><h4>Future outlook (forecast, not a guarantee)</h4><p>${esc(c.out||'')} AI and automation exposure: <b>${esc(c.aix||'not rated')}</b>.</p></div>${(c.rq||[]).length?`<div><h4>Extra requirements</h4><ul class="checks">${c.rq.map(k=>`<li class="${S.certs.includes(k)?'ok':''}">${esc(CERT[k]||k)}</li>`).join('')}</ul></div>`:''}</div>
  <div class="two"><div><h3>Advantages</h3><ul class="checks">${(c.pros||[]).map(x=>`<li class="ok">${esc(x)}</li>`).join('')}</ul></div><div><h3>Disadvantages</h3><ul class="checks">${(c.cons||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
- <h3 style="margin-top:20px">Your roadmap</h3><ol class="route" style="--c:${col}">${steps.map(s=>`<li class="${s.cls||''}"><b>${esc(s.t)}</b></li>`).join('')}</ol>
+ <h3 class="h3m" style="margin-top:20px">Your roadmap</h3><ol class="route" style="--c:${col}">${steps.map(s=>`<li class="${s.cls||''}"><b>${esc(s.t)}</b></li>`).join('')}</ol>
  <h3>Official sources</h3><ul>${src}</ul><p class="small">Data reliability: ${relTag(c)} <span class="mut">${esc((REL[c.rel]||REL.estimate)[2])}. ${esc(c.user?'Added by you.':c.vd?'Last verified '+c.vd+'.':'Not yet verified against an official source.')}</span></p>
  <div class="acts"><button class="btn pri" data-act="tcmp" data-id="${esc(c.id)}">${S.cmp.includes(c.id)?'Remove from comparison':'Add to comparison'}</button><button class="btn" data-act="close">Close</button></div>`;
  if(!$('#modal').classList.contains('open'))lastFocus=document.activeElement;$('#modal').classList.add('open');$('#mbox .x').focus();
@@ -749,8 +1020,17 @@ function summary(){
  L.push('','Match scores reflect my own priorities. Salaries and rules must be checked with official sources.');return L.join('\n');
 }
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-const effTheme=()=>document.documentElement.dataset.theme||(sysDark()?'dark':'light');
-function applyTheme(t){if(t)document.documentElement.dataset.theme=t;else if(applyTheme.set)document.documentElement.removeAttribute('data-theme');applyTheme.set=!!t;const d=effTheme()==='dark';$('#thm').textContent=d?'Light mode':'Dark mode';$('#thm').setAttribute('aria-pressed',pressed(d))}
+const root=document.documentElement,hostTheme=root.getAttribute('data-theme');
+let size='m',theme='auto';try{size=localStorage.getItem('cpp-size')||'m';theme=localStorage.getItem('cpp-theme')||'auto'}catch(e){}
+if(!['m','l','xl'].includes(size))size='m';if(!['auto','light','dark'].includes(theme))theme='auto';
+function applySettings(){
+ if(size==='m')root.removeAttribute('data-size');else root.setAttribute('data-size',size);
+ if(theme==='auto'){hostTheme?root.setAttribute('data-theme',hostTheme):root.removeAttribute('data-theme')}else root.setAttribute('data-theme',theme);
+ document.querySelectorAll('button[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===size));
+ document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===theme));
+ const mt=$('#m-theme');mt.innerHTML=icon(theme==='dark'?'moon':theme==='light'?'sun':'auto');mt.title='Theme: '+theme;
+ try{localStorage.setItem('cpp-size',size);localStorage.setItem('cpp-theme',theme)}catch(e){}
+}
 let lastFocus=null;
 function closeModal(){if(!$('#modal').classList.contains('open'))return;$('#modal').classList.remove('open');if(lastFocus&&document.contains(lastFocus))lastFocus.focus();lastFocus=null}
 const PERS={hsc:['HSC graduate',{lv:1,disc:'sci',st:'done',grade:3,age:18,l2:0,d2:'',pl:3,pd:'eng',certs:[],region:'both',ctys:[],ints:['eng','pub'],w:{sec:4,pay:3,pres:4,grow:4,wlb:3,mob:3,res:2,int:4,dem:4,ai:3}}],
@@ -758,11 +1038,22 @@ eee:['EEE undergraduate',{lv:3,disc:'eng',st:'ong',grade:2,age:21,l2:0,d2:'',pl:
 bsc:['BSc graduate: government or private?',{lv:3,disc:'sci',st:'done',grade:2,age:24,l2:0,d2:'',pl:0,pd:'sci',certs:[],region:'bd',ctys:[],ints:['pub','fin'],w:{sec:4,pay:4,pres:4,grow:3,wlb:3,mob:1,res:1,int:3,dem:3,ai:3}}],
 abroad:['Planning an MSc or PhD abroad',{lv:4,disc:'sci',st:'done',grade:3,age:26,l2:0,d2:'',pl:5,pd:'sci',certs:['lang','pub'],region:'ab',ctys:[],ints:['res','teach'],w:{sec:2,pay:3,pres:3,grow:4,wlb:3,mob:5,res:5,int:5,dem:3,ai:3}}],
 money:['Money versus job security',{lv:3,disc:'bus',st:'done',grade:2,age:25,l2:0,d2:'',pl:0,pd:'bus',certs:[],region:'both',ctys:[],ints:['fin'],w:{sec:5,pay:5,pres:2,grow:3,wlb:2,mob:2,res:0,int:2,dem:3,ai:2}}]};
-$('#personas').innerHTML=Object.entries(PERS).map(([k,[l]])=>`<button class="chip" data-act="persona" data-k="${k}">${esc(l)}</button>`).join('');
+const PERSUB={hsc:'Science, planning engineering',eee:'Final year, open to going abroad',bsc:'Comparing BCS, banks and companies',abroad:'MSc holder aiming for research',money:'Business graduate weighing pay against security'};
+$('#personas').innerHTML=Object.entries(PERS).map(([k,[l]],i)=>`<button type="button" data-act="persona" data-k="${k}" style="${cvar(VIEWS[i+1][0])}"><span class="tile">${icon('person')}</span><span>${esc(l)}<small>${PERSUB[k]||''}</small></span></button>`).join('');
+$('#pathList').innerHTML=VIEWS.slice(1,6).map(([h,l],i)=>`<li><a href="#${h}" style="${cvar(h)}"><span class="pnum" aria-hidden="true">${i+1}</span><span class="pt"><b>${l}</b><span>${NAVSUM[h]}</span></span><span class="pm">${NAVSUB[h]}</span></a></li>`).join('');
+$('#insideTxt').textContent=`${BASE.length} careers in Bangladesh and abroad, eligibility checks, the 2026 pay scale and pay orders, a side-by-side comparison, and a roadmap for each career.`;
+function resumeBox(){let l=null;try{l=JSON.parse(localStorage.getItem('cpp-last')||'null')}catch(e){}
+ const v=l&&VIEWS.find(x=>x[0]===l.h&&x[0]!=='start');$('#resumeBox').innerHTML=v?`<a class="resume" href="#${v[0]}"><span class="cico">${icon('play')}</span><span><small>Continue where you left off</small><b>${NAVSUB[v[0]]} · ${v[1]}</b></span><span class="arrow">→</span></a>`:''}
+function search(){
+ const q=$('#q').value.trim().toLowerCase(),on=q.length>1;$('#qwrap').hidden=!on;$('#homeMain').hidden=on;$('#resumeBox').hidden=on;if(!on)return;
+ const words=q.split(/\s+/),hits=DB().filter(c=>{const t=[c.n,SEC[c.s]?SEC[c.s][0]:'',place(c),(c.tags||[]).join(' ')].join(' ').toLowerCase();return words.every(w=>t.includes(w))});
+ $('#qcount').textContent=hits.length?`${hits.length} career${hits.length>1?'s':''} found`:'No careers match that search';
+ $('#qres').innerHTML=hits.slice(0,24).map(c=>{const e=elig(c,S);return `<button class="lk" data-act="detail" data-id="${esc(c.id)}"><b>${esc(c.n)}</b><span>${esc(place(c))} · ${esc(SEC[c.s][0])}</span><span class="u">${TIER[e.t][0]}</span></button>`}).join('');
+}
 /* Routing and refresh */
 function refresh(){
  const v=cur0();save();
- document.querySelectorAll('#steps a').forEach(a=>a.classList.toggle('on',a.dataset.h===v));
+ renderNav(v);
  if(v==='start')startView();
  if(['education','destination','sectors'].includes(v)){const i={education:1,destination:2,sectors:3}[v];funnel($('#fun'+i))}
  if(v==='sectors')formSect();
@@ -777,7 +1068,9 @@ function route(){
  const v=cur0();document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
  if(v==='education')formEdu();if(v==='destination')formWhere();if(v==='priorities')formPrefs();if(v==='results')sliders($('#sliders2'),'w2');if(v==='database')dataView();
  refresh();window.scrollTo(0,0);
- const a=document.querySelector(`#steps a[data-h="${v}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+ pager(v);if(v==='start'){resumeBox();search()}else{try{localStorage.setItem('cpp-last',JSON.stringify({h:v}))}catch(e){}}
+ const a=document.querySelector('#chips [aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+ if(route.ran){const h=document.querySelector(`section[data-v="${v}"] h1`);if(h)h.focus({preventScroll:true})}route.ran=true;
 }
 window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{const v=cur0();['#map0','#map1','#map2','#map3'].forEach(id=>{const f=$(id);if(f&&f.offsetParent)drawMap(f)});if(v==='results')drawTree();if(v==='compare')drawRadar()});
@@ -801,7 +1094,6 @@ document.addEventListener('click',ev=>{
  else if(a==='clrc'){S.cmp=[]}
  else if(a==='rf'){S.rf=k}
  else if(a==='persona'){S={...structuredClone(DEF),...structuredClone(PERS[k][1]),sects:Object.keys(SEC),fx:S.fx,cmp:S.cmp,v:2};save();toast('Loaded: '+PERS[k][0]);if(location.hash==='#results')route();else location.hash='results';return}
- else if(a==='theme'){const tt=effTheme()==='dark'?'light':'dark';try{localStorage.setItem('cpp-theme',tt)}catch(e){}applyTheme(tt);refresh();return}
  else if(a==='copysum'){navigator.clipboard.writeText(summary()).then(()=>toast('Shortlist copied'),()=>toast('Copy was blocked by the browser'));return}
  else if(a==='copyprof'){const o={...S};delete o.fx;navigator.clipboard.writeText(JSON.stringify(o)).then(()=>toast('Profile code copied'),()=>{$('#profIn').value=JSON.stringify(o);toast('Copy blocked: the code is in the box below')});return}
  else if(a==='loadprof'){try{const o=JSON.parse($('#profIn').value);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('not a profile');const keep={};Object.keys(DEF).forEach(k=>{if(k in o&&k!=='fx')keep[k]=o[k]});if(typeof keep.lv!=='number'||!D[keep.disc])throw new Error('missing education fields');localStorage.setItem('cpp-state',JSON.stringify({...keep,fx:S.fx,v:2}))}catch(e){$('#profMsg').textContent='Could not load that code: '+e.message;return}load();refresh();$('#profMsg').textContent='Profile loaded.';toast('Profile loaded');return}
@@ -824,8 +1116,14 @@ document.addEventListener('change',e=>{
  if(id==='lv')S.lv=+t.value;else if(id==='disc'){if(S.pd===S.disc)S.pd=t.value;S.disc=t.value;$('#pd').value=S.pd}else if(id==='grade')S.grade=+t.value;else if(id==='age')S.age=+t.value||0;else if(id==='l2')S.l2=+t.value;else if(id==='d2')S.d2=t.value;else if(id==='pl')S.pl=+t.value;else if(id==='pd')S.pd=t.value;else if(id==='wi'){whatIf();return}else return;
  refresh();
 });
-try{applyTheme(localStorage.getItem('cpp-theme')||'')}catch(e){applyTheme('')}
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyTheme(document.documentElement.dataset.theme||''))}catch(e){}
+document.querySelectorAll('button[data-size]').forEach(b=>b.addEventListener('click',()=>{size=b.dataset.size;applySettings()}));
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.themeSet;applySettings()}));
+$('#m-size').addEventListener('click',()=>{size={m:'l',l:'xl',xl:'m'}[size];applySettings();toast('Text size: '+{m:'normal',l:'large',xl:'extra large'}[size])});
+$('#m-theme').addEventListener('click',()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];applySettings();toast('Theme: '+theme)});
+$('#skip').addEventListener('click',()=>{const h=document.querySelector('section[data-v]:not([hidden]) h1');if(h)h.focus()});
+$('#q').addEventListener('input',search);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,select')&&!$('#modal').classList.contains('open')){e.preventDefault();if(cur0()!=='start')location.hash='start';setTimeout(()=>{$('#q').focus()},30)}});
+applySettings();
 route();
 }
 </script>

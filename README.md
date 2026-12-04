@@ -7,6 +7,7 @@ A free career decision guide for Bangladesh and abroad: it checks which careers 
 - Five steps in order: Education → Destination → Sectors → Priorities → Results, plus Compare and Data
 - Eligibility checked first: eligible now, on completing your current degree, after your planned degree, or needs more qualifications (eligible means meeting the usual minimum qualification and age limit, not that a vacancy is open)
 - Transparent weighted scoring across 10 factors, from job security and pay to AI resilience
+- Choose whether to stay in your own field or move into a general career (BCS general cadres, banks, administration); each career is labelled "Your field", "General: any subject" or "Another specialised field"
 - 44 careers from HSC level to PhD: BCS cadres, judiciary, armed forces, banks, private sector, teaching and academia, medicine, law, remote work, and engineering, academic and funded-study routes abroad
 - Side-by-side comparison of up to four careers, with a radar chart and separate gross pay, take-home pay, living costs and savings in taka
 - What-if simulator, a personal roadmap for each career and five example people to try

@@ -235,6 +235,7 @@ svg text{font-family:var(--f-body);paint-order:stroke;stroke:var(--sv,var(--bg))
 label.f{display:block;font-weight:700;font-size:.95rem;margin:18px 0 6px}
 select,input[type=text],input[type=number],textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;padding:10px 12px;width:100%;min-height:46px}
 textarea{min-height:140px;font-family:var(--f-mono);font-size:.85rem;line-height:1.5}
+select:disabled{opacity:.55;cursor:not-allowed}
 select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @container (max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
@@ -346,7 +347,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.show{opacity:1}
 .cpill{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.filt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 6px}
 .h3m{margin-top:32px}
 @media print{.topbar,aside.sidebar,.cpill,.sitefoot,.side,.bt,.acts,.toast,.filt,.pager,#copysum,.skip{display:none!important}.shell{display:block}main{padding:0}.split,.two{display:block}.modal.open{position:static;display:block;background:none;padding:0}.mbox{max-width:none;padding:0;border:0}body{background:#fff;color:#000}.pagehero,.hero{border:0;padding:0;background:none}}
 @media(max-width:600px){table{font-size:.82rem}th,td{padding:8px 7px}.sl{grid-template-columns:minmax(0,1fr) 96px 24px}.res{grid-template-columns:44px minmax(0,1fr)}.res .sc{width:44px;height:44px}.fig{min-height:430px}.panel{padding:16px}}
@@ -484,7 +485,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <section data-v="results" class="view">
 <div class="pagehero"><header class="phead"><span class="tile lg" data-icon="results"></span><span class="eyebrow">Step 05 · Results</span><h1 tabindex="-1" id="resTitle">Your recommendations</h1></header><p class="lede" id="resSub"></p></div>
-<div class="filt" role="group" aria-label="Filter results"><button class="chip" data-act="rf" data-k="all">All</button><button class="chip" data-act="rf" data-k="bd">Bangladesh</button><button class="chip ab" data-act="rf" data-k="ab">Abroad</button><button class="chip" data-act="rf" data-k="now">Eligible now only</button><button class="btn sm" id="copysum" data-act="copysum">Copy shortlist summary</button></div>
+<div class="filt"><div class="seg" role="group" aria-label="Filter results"><button class="chip" data-act="rf" data-k="all">All</button><button class="chip" data-act="rf" data-k="bd">Bangladesh</button><button class="chip ab" data-act="rf" data-k="ab">Abroad</button><button class="chip" data-act="rf" data-k="now">Eligible now only</button></div><button class="btn sm" id="copysum" data-act="copysum" title="Copies your whole shortlist, whatever filter is on">Copy full shortlist</button></div>
 <div class="best" id="best"></div>
 <div class="split" style="margin-top:20px">
 <div>
@@ -746,8 +747,12 @@ const relTag=c=>{const r=REL[c.rel]||REL.estimate;return `<span class="${r[1]}" 
 /* Logic */
 const dOk=(c,d)=>!!d&&(c.d==='any'||(Array.isArray(c.d)&&c.d.includes(d)));
 function elig(c,p){
+ const q=eligQ(c,p);
+ if(c.maxAge&&+p.age>c.maxAge)return q.t==='gap'?{t:'gap',why:q.why+`; also above the usual entry age limit of ${c.maxAge}`}:{t:'age',why:`Above the usual entry age limit of ${c.maxAge} (you entered ${p.age}); check the circular for exceptions`};
+ return q;
+}
+function eligQ(c,p){
  const cur=p.st==='done'?p.lv:(p.lv===3?1:p.lv-1),degs=[{l:cur,d:p.disc},{l:+p.l2||0,d:p.d2},...(p.extra||[])],top=Math.max(...degs.map(x=>x.l));
- if(c.maxAge&&+p.age>c.maxAge)return{t:'age',why:`Above the usual entry age limit of ${c.maxAge} (you entered ${p.age}); check the circular for exceptions`};
  if((c.d==='any'&&top>=c.lv)||degs.some(x=>dOk(c,x.d)&&x.l>=c.lv))return{t:'now',why:'You meet the minimum now'};
  if(p.st!=='done'&&(dOk(c,p.disc)||c.d==='any')&&p.lv>=c.lv)return{t:'soon',why:'Eligible once you finish your current '+LV[p.lv]};
  const pl=+p.pl||0,pd=p.pd||p.disc;
@@ -823,6 +828,7 @@ function formEdu(){
  $('#d2').innerHTML=opt({'':'—',...D},S.d2);
  $('#pl').innerHTML=opt({0:'No plans yet',3:'Another bachelor’s',4:LV[4],5:LV[5]},S.pl);
  $('#pd').innerHTML=opt(D,S.pd||S.disc);
+ $('#d2').disabled=!S.l2;$('#pd').disabled=!S.pl;
  $('#certs').innerHTML=Object.entries(CERT).map(([k,l])=>`<button class="chip" data-act="cert" data-k="${k}" aria-pressed="${pressed(S.certs.includes(k))}">${esc(l)}</button>`).join('');
 }
 function formWhere(){
@@ -933,7 +939,7 @@ function whatIf(){
  const a=results(S),b=results(p),ea=new Map(a.map(r=>[r.c.id,r.e.t]));
  let gained=b.filter(r=>r.e.t==='now'&&ea.get(r.c.id)!=='now');
  let html='';
- if(k==='lang'||k==='ger'||k==='jpn'){const ck=k;const xs=a.filter(r=>(r.c.rq||[]).includes(ck)&&acc(r));html=xs.length?`<p class="small">This clears a requirement for <b>${xs.length}</b> reachable careers:</p><ul class="checks">${xs.map(r=>`<li class="ok">${esc(r.c.n)}</li>`).join('')}</ul>`:'<p class="small mut">No reachable career in your selection needs this.</p>';$('#wiOut').innerHTML=html;return}
+ if(k==='lang'||k==='ger'||k==='jpn'){const ck=k;const xs=a.filter(r=>(r.c.rq||[]).includes(ck)&&acc(r)),have=S.certs.includes(ck);html=xs.length?`<p class="small">${have?'You already have this. It covers':'This clears'} a requirement for <b>${xs.length}</b> reachable career${xs.length>1?'s':''}:</p><ul class="checks">${xs.map(r=>`<li class="ok">${esc(r.c.n)}</li>`).join('')}</ul>`:'<p class="small mut">No reachable career in your selection needs this.</p>';$('#wiOut').innerHTML=html;return}
  const nowA=a.filter(r=>r.e.t==='now').length,nowB=b.filter(r=>r.e.t==='now').length;
  html=`<div class="fb"><span>Eligible now</span><i><b style="width:${a.length?nowA/a.length*100:0}%"></b></i><span>${nowA}</span></div><div class="fb"><span>Eligible in this scenario</span><i><b style="width:${b.length?nowB/b.length*100:0}%;background:var(--b)"></b></i><span>${nowB}</span></div>`;
  html+=gained.length?`<p class="small" style="margin-top:10px"><b>Newly eligible:</b></p><ul class="checks">${gained.map(r=>`<li class="ok">${esc(r.c.n)} <span class="mut">(${r.s})</span></li>`).join('')}</ul>`:'<p class="small mut" style="margin-top:10px">No new careers become eligible in your current destination and sectors. Try widening them.</p>';
@@ -947,6 +953,7 @@ function compareView(){
  const all=DB();S.cmp=S.cmp.filter(id=>byId(id));
  $('#addc').innerHTML=Object.entries(SEC).map(([k,v])=>`<optgroup label="${esc((v[1]==='bd'?'Bangladesh: ':'Abroad: ')+v[0])}">${all.filter(c=>c.s===k&&!S.cmp.includes(c.id)).map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('')}</optgroup>`).join('');
  const cs=S.cmp.map(byId);const cols=['var(--g)','var(--b)','var(--r)','#b7791f'];
+ $('#ctab').parentElement.hidden=!cs.length;
  $('#cpick').innerHTML=cs.map((c,i)=>`<button class="chip" data-act="tcmp" data-id="${esc(c.id)}" style="border-color:${cols[i]}" aria-label="Remove ${esc(c.n)}"><span style="color:${cols[i]}">●</span> ${esc(c.n.split(' (')[0])} ✕</button>`).join('')||'<p class="mut">Nothing selected yet. Add careers from the list or from your results.</p>';
  $('#cviz').hidden=cs.length<1;
  $('#rleg').innerHTML=cs.map((c,i)=>`<span><i style="background:${cols[i]}"></i>${esc(c.n.split(' (')[0])}</span>`).join('');
@@ -1002,7 +1009,7 @@ function detail(id){
  <div><h3>How it scores for you</h3>${F.map(([k,l])=>`<div class="fb"><span>${esc(l)}</span><i><b style="width:${val(c,k,S)*20}%;background:${col};opacity:${.35+(S.w[k]||0)*.13}"></b></i><span>${val(c,k,S)}/5 ×${S.w[k]}</span></div>`).join('')}<p class="small mut">Bar opacity shows how much you weight each factor. Ratings are editorial judgements.</p></div>
  <div><h3>Money, illustrated</h3><div class="tbl"><table>${(()=>{const bd=c.cur==='BDT',R=[['Estimated gross salary',rng(m.lo,m.hi,c.cur),rng(m.lo*m.r,m.hi*m.r,'BDT')],[`Estimated take-home pay (about ${Math.round((+c.tx||0)*100)}% tax and contributions)`,rng(m.netLo,m.netHi,c.cur),rng(m.netLo*m.r,m.netHi*m.r,'BDT')],['Typical living costs, '+lname(c),cur(m.live,c.cur),tk(m.liveB)],['Estimated monthly savings',rng(m.saveLo,m.saveHi,c.cur),rng(m.saveLo*m.r,m.saveHi*m.r,'BDT')]];return `<thead><tr><th>Per month</th>${bd?'<th class="n">Taka</th>':`<th class="n">${esc(c.cur)}</th><th class="n">In taka</th>`}</tr></thead><tbody>`+R.map((x,k)=>{const b=k===3?['<b>','</b>']:['',''];return `<tr><td>${b[0]}${esc(x[0])}${b[1]}</td><td class="n">${b[0]}${x[1]}${b[1]}</td>${bd?'':`<td class="n">${b[0]}${x[2]}${b[1]}</td>`}</tr>`}).join('')+'</tbody>'})()}</table></div><p class="small mut">${esc(c.basis)} Tax is an approximate effective rate for a single person.</p></div>
  </div>
- <div class="kv"><div><h4>Minimum qualifications</h4><p>${esc(c.quals||LV[c.lv])}</p></div><div><h4>Recruitment and selection</h4><p>${esc(c.proc)}</p></div>${c.grade?`<div><h4>Grade and progression</h4><p>${esc(c.grade)}</p></div>`:''}${c.wop?`<div><h4>Warrant of Precedence</h4><p>${esc(c.wop)}</p></div>`:''}${c.po?`<div><h4>Pay order</h4><p>${esc(PO[c.po])}${c.id==='bcs-gen'?'. BCS Police officers are paid under the separate 2026 pay order for the police and Border Guard Bangladesh: '+esc(PO.police):''}</p></div>`:''}${c.maxAge?`<div><h4>Age limit</h4><p>Usually ${c.maxAge} or under at the application deadline${c.id==='armed'?' (approximate; the long-course circular sets the exact range)':' for direct recruitment'}; check each circular.</p></div>`:''}<div><h4>Future outlook (forecast, not a guarantee)</h4><p>${esc(c.out||'')} AI and automation exposure: <b>${esc(c.aix||'not rated')}</b>.</p></div>${(c.rq||[]).length?`<div><h4>Extra requirements</h4><ul class="checks">${c.rq.map(k=>`<li class="${S.certs.includes(k)?'ok':''}">${esc(CERT[k]||k)}</li>`).join('')}</ul></div>`:''}</div>
+ <div class="kv"><div><h4>Minimum qualifications</h4><p>${esc(c.quals||LV[c.lv])}</p></div><div><h4>Recruitment and selection</h4><p>${esc(c.proc)}</p></div>${c.grade?`<div><h4>Grade and progression</h4><p>${esc(c.grade)}</p></div>`:''}${c.wop?`<div><h4>Warrant of Precedence</h4><p>${esc(c.wop)}</p></div>`:''}${c.po?`<div><h4>Pay order</h4><p>${esc(PO[c.po])}${c.id==='bcs-gen'?'. BCS Police officers are paid under the separate 2026 pay order for the police and Border Guard Bangladesh.':''}</p></div>`:''}${c.maxAge?`<div><h4>Age limit</h4><p>Usually ${c.maxAge} or under at the application deadline${c.id==='armed'?' (approximate; the long-course circular sets the exact range)':' for direct recruitment'}; check each circular.</p></div>`:''}<div><h4>Future outlook (forecast, not a guarantee)</h4><p>${esc(c.out||'')} AI and automation exposure: <b>${esc(c.aix||'not rated')}</b>.</p></div>${(c.rq||[]).length?`<div><h4>Extra requirements</h4><ul class="checks">${c.rq.map(k=>`<li class="${S.certs.includes(k)?'ok':''}">${esc(CERT[k]||k)}</li>`).join('')}</ul></div>`:''}</div>
  <div class="two"><div><h3>Advantages</h3><ul class="checks">${(c.pros||[]).map(x=>`<li class="ok">${esc(x)}</li>`).join('')}</ul></div><div><h3>Disadvantages</h3><ul class="checks">${(c.cons||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
  <h3 class="h3m" style="margin-top:20px">Your roadmap</h3><ol class="route" style="--c:${col}">${steps.map(s=>`<li class="${s.cls||''}"><b>${esc(s.t)}</b></li>`).join('')}</ol>
  <h3>Official sources</h3><ul>${src}</ul><p class="small">Data reliability: ${relTag(c)} <span class="mut">${esc((REL[c.rel]||REL.estimate)[2])}. ${esc(c.user?'Added by you.':c.vd?'Last verified '+c.vd+'.':'Not yet verified against an official source.')}</span></p>
@@ -1122,7 +1129,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target,id=t.id;
- if(id==='lv')S.lv=+t.value;else if(id==='disc'){if(S.pd===S.disc)S.pd=t.value;S.disc=t.value;$('#pd').value=S.pd}else if(id==='grade')S.grade=+t.value;else if(id==='age')S.age=+t.value||0;else if(id==='l2')S.l2=+t.value;else if(id==='d2')S.d2=t.value;else if(id==='pl')S.pl=+t.value;else if(id==='pd')S.pd=t.value;else if(id==='wi'){whatIf();return}else return;
+ if(id==='lv')S.lv=+t.value;else if(id==='disc'){if(S.pd===S.disc)S.pd=t.value;S.disc=t.value;$('#pd').value=S.pd}else if(id==='grade')S.grade=+t.value;else if(id==='age')S.age=+t.value||0;else if(id==='l2'){S.l2=+t.value;$('#d2').disabled=!S.l2}else if(id==='d2')S.d2=t.value;else if(id==='pl'){S.pl=+t.value;$('#pd').disabled=!S.pl}else if(id==='pd')S.pd=t.value;else if(id==='wi'){whatIf();return}else return;
  refresh();
 });
 document.querySelectorAll('button[data-size]').forEach(b=>b.addEventListener('click',()=>{size=b.dataset.size;applySettings()}));

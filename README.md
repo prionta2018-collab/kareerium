@@ -24,7 +24,11 @@ A free career decision guide for Bangladesh and abroad: it checks which careers 
 
 ## Website
 
-Visit: https://prionta2018-collab.github.io/kareerium/
+Visit: https://kareerium.web.app
+
+Also on GitHub Pages: https://prionta2018-collab.github.io/kareerium/
+
+To publish an update to Firebase, run `firebase deploy --only hosting` in this folder.
 
 ## Data and accuracy
 

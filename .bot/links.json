@@ -16,17 +16,17 @@
  },
  "https://bcsir.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://bmdc.org.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 403
  },
  "https://bnmc.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://bpsc.gov.bd": {
@@ -106,12 +106,12 @@
  },
  "https://pcb.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://pib.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://powerdivision.gov.bd": {
@@ -141,7 +141,7 @@
  },
  "https://www.barcouncil.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 403
  },
  "https://www.bb.org.bd": {
@@ -161,28 +161,33 @@
  },
  "https://www.bls.gov/ooh/": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 403
  },
  "https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 403
  },
  "https://www.bteb.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://www.btrc.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://www.canada.ca/en/immigration-refugees-citizenship.html": {
   "checked": "2026-12-05",
   "fails": 0,
   "last": 200
+ },
+ "https://www.daad.de/en/": {
+  "checked": "2026-12-05",
+  "fails": 0,
+  "last": 403
  },
  "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en": {
   "checked": "2026-12-05",
@@ -191,7 +196,7 @@
  },
  "https://www.ecfmg.org": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 403
  },
  "https://www.engineersaustralia.org.au": {
@@ -201,7 +206,7 @@
  },
  "https://www.gmc-uk.org": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 403
  },
  "https://www.gov.uk/health-care-worker-visa": {
@@ -231,7 +236,7 @@
  },
  "https://www.jobbank.gc.ca": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://www.jobbank.gc.ca/wagereport/occupation/22375": {
@@ -241,7 +246,7 @@
  },
  "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations/2332-civil-engineering-professionals": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://www.make-it-in-germany.com": {
@@ -266,12 +271,12 @@
  },
  "https://www.nsi.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://www.ntrca.gov.bd": {
   "checked": "2026-12-05",
-  "fails": 2,
+  "fails": 0,
   "last": 0
  },
  "https://www.studyinjapan.go.jp": {
@@ -308,10 +313,5 @@
   "checked": "2026-12-05",
   "fails": 0,
   "last": 200
- },
- "https://www2.daad.de": {
-  "checked": "2026-12-05",
-  "fails": 2,
-  "last": 404
  }
 }

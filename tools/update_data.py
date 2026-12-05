@@ -35,7 +35,9 @@ RATES_URL = "https://open.er-api.com/v6/latest/USD"  # ExchangeRate-API open acc
 RATES_CREDIT = '<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>'
 CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "AED", "SGD", "JPY"]
 MAX_JUMP = 0.15          # refuse a rate that moved more than 15% since last time
-LINK_FAIL_REPORT = 2     # report a link only after it fails this many runs in a row
+LINK_FAIL_REPORT = 2     # report a dead link only after it fails this many runs in a row
+DEAD = (404, 410, -1)    # page not found, page removed, domain gone. Timeouts and 403s are not reported:
+                         # many government sites block or ignore automated checks from overseas servers.
 
 # Official pages whose content should be re-read by a person when it changes.
 WATCH = {
@@ -68,7 +70,12 @@ def fetch(url, timeout=30, tries=2):
             last = (e.code, "")
             if e.code in (401, 403, 404, 410):
                 break
-        except Exception as e:  # timeouts, DNS, TLS
+        except urllib.error.URLError as e:  # -1 = the domain no longer exists
+            gone = "Name or service not known" in str(e.reason) or "nodename nor servname" in str(e.reason)
+            last = (-1 if gone else 0, type(e).__name__)
+            if gone:
+                break
+        except Exception as e:  # timeouts, TLS
             last = (0, type(e).__name__)
         time.sleep(3 * (i + 1))
     return last
@@ -153,25 +160,27 @@ def check_links(page, notes):
     skip = ("fonts.googleapis.com", "fonts.gstatic.com", "prionta2018-collab.github.io", "kareerium.web.app", "exchangerate-api.com", "open.er-api.com", "www.w3.org")
     urls = [u.rstrip(".,;") for u in urls if not any(s in u for s in skip)]
     state = load_json(os.path.join(STATE, "links.json"), {})
-    bad = []
+    bad, unsure = [], 0
     for u in urls:
         status, _ = fetch(u, timeout=25)
-        ok = 200 <= status < 400
+        dead = status in DEAD
         rec = state.get(u, {"fails": 0})
-        rec["fails"] = 0 if ok else rec.get("fails", 0) + 1
+        rec["fails"] = rec.get("fails", 0) + 1 if dead else 0
         rec["last"] = status
         rec["checked"] = TODAY.isoformat()
         state[u] = rec
+        if not (200 <= status < 400) and not dead:
+            unsure += 1
         if rec["fails"] >= LINK_FAIL_REPORT:
-            why = "no response" if status == 0 else f"HTTP {status}"
-            if status == 403:
-                why += " (the site may just be blocking automated checks; open it in a browser)"
-            bad.append(f"  - {u} — {why}, failing for {rec['fails']} runs in a row")
+            why = "the website no longer exists" if status == -1 else f"page not found (HTTP {status})"
+            bad.append(f"  - {u} — {why}, for {rec['fails']} runs in a row")
     for u in list(state):
         if u not in urls:
             del state[u]
     save_json(os.path.join(STATE, "links.json"), state)
-    notes.append(f"- **Links:** checked {len(urls)} links." + (" These keep failing:" if bad else " None keep failing."))
+    extra = (f" {unsure} could not be checked from GitHub’s servers (slow or blocking automated visitors), which is normal for many government sites."
+             if unsure else "")
+    notes.append(f"- **Links:** checked {len(urls)} links.{extra}" + (" These are broken:" if bad else " None are broken."))
     notes.extend(bad)
 
 
@@ -236,7 +245,7 @@ def watch_pages(notes):
             continue
         shown = "\n".join(d[:220] for d in diff[:16])
         more = f"\n… and {len(diff) - 16} more changed lines" if len(diff) > 16 else ""
-        changed.append(f"<details><summary><b>{name}</b> — {len(diff)} changed lines (<a href=\"{url}\">open page</a>)</summary>\n\n```diff\n{shown}{more}\n```\n</details>")
+        changed.append(f"<details><summary><b>{name}</b> — {len(diff)} changed line{"s" if len(diff) != 1 else ""} (<a href=\"{url}\">open page</a>)</summary>\n\n```diff\n{shown}{more}\n```\n</details>")
     if first:
         notes.append("- **Watched pages:** saved a first copy of " + ", ".join(first) + ". Changes will be reported from the next run.")
     if changed:
@@ -260,7 +269,7 @@ def main():
             f.write(page)
     check_links(page, notes)
     pages_changed = watch_pages(notes)
-    needs_person = pages_changed or any("⚠️" in n or "keep failing:" in n for n in notes)
+    needs_person = pages_changed or any("⚠️" in n or "These are broken:" in n for n in notes)
     head = f"Weekly data check, {TODAY.isoformat()}"
     body = [f"# {head}", "",
             "This report was written by the Kareerium update bot. It refreshes exchange rates by itself; "

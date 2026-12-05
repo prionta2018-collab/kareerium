@@ -1,0 +1,529 @@
+https://www.jobbank.gc.ca/wagereport/occupation/22375
+Wages for Civil engineers - Job Bank
+Wages for Civil engineers
+Compare how much you could make in different parts of the country or between occupations.
+Occupation:
+Occupation
+chief civil engineer (NOC 21300)
+Location
+All regions across Canada
+Historical wage data and more statistics
+Outlook report
+FAQs
+Did you know? You can visit the Open Government Portal to search through and download our wage data all in one place. There, you will also find additional data that is not currently available on Job Bank, including historical wages, average wages, and non-wage benefits. View the dataset on the Open Government Portal.
+Filtering option
+Wage
+Low wage
+Median wage
+High wage
+Wage from
+Location
+Alberta
+British Columbia
+Manitoba
+New Brunswick
+Newfoundland and Labrador
+Northwest Territories
+Nova Scotia
+Nunavut
+Ontario
+Prince Edward Island
+Québec
+Saskatchewan
+Yukon
+Canada
+Community/Area found
+Hourly wages by community/area
+ProvinceCode
+Community/Area
+Low ($/hour)
+Median ($/hour)
+High ($/hour)
+Note
+Canada
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Newfoundland and Labrador
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Avalon Peninsula Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Notre Dame-Central-Bonavista Bay Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+South Coast–Burin Peninsula Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+West Coast–Northern Peninsula–Labrador Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Prince Edward Island
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Nova Scotia
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Annapolis Valley Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Cape Breton Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Halifax Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+North Shore Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Southern Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+New Brunswick
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Campbellton–Miramichi Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Edmundston–Woodstock Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Fredericton–Oromocto
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Moncton–Richibucto Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Saint John–St. Stephen Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Quebec
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Abitibi-Témiscamingue Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Bas-Saint-Laurent Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Capitale-Nationale Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Centre-du-Québec Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Chaudière-Appalaches Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Côte-Nord Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Estrie Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Gaspésie–Îles-de-la-Madeleine Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Lanaudière Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Laurentides Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Laval Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Mauricie Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Montréal Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Montérégie Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Nord-du-Québec Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+Outaouais Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Saguenay–Lac-Saint-Jean Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Ontario
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Hamilton–Niagara Peninsula Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Kingston–Pembroke Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Kitchener–Waterloo–Barrie Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+London Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Muskoka–Kawarthas Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Northeast Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Northwest Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Ottawa Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Stratford–Bruce Peninsula Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Toronto Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Windsor-Sarnia Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Manitoba
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Interlake Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+North Central Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+North Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+Parklands Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+South Central Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Southeast Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Southwest Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Winnipeg Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Saskatchewan
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Northern Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+Prince Albert Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Regina–Moose Mountain Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Saskatoon–Biggar Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Swift Current–Moose Jaw Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+Yorkton–Melville Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+Alberta
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Athabasca–Grande Prairie–Peace River Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+Banff–Jasper–Rocky Mountain House Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Calgary Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Camrose–Drumheller Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Edmonton Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Lethbridge–Medicine Hat Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Red Deer Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Wood Buffalo–Cold Lake Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+British Columbia
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Cariboo Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Kootenay Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Lower Mainland–Southwest Region
+Note
+Reference period: 2024-2025
+Source:
+Labour Force Survey - Statistics Canada
+Nechako Region
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the provincial or territorial level.
+North Coast Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Northeast Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Thompson–Okanagan Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Vancouver Island and Coast Region
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Yukon Territory
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Northwest Territories
+Note
+Reference period: 2024-2025
+Source:
+Small Area Estimation
+This wage estimate is produced using a Small Area Estimation (SAE) model developed by Statistics Canada. For more information, please refer to the wage methodology document available at Search wages - Job Bank, or contact Statistics Canada at statcan.labour-travail.statcan@statcan.gc.ca
+Nunavut
+N/A
+N/A
+N/A
+Note
+Due to data limitations, wages for this occupation cannot be published. Please refer to the wage published for this occupation at the national level.
+Labour Market Information Survey
+Report a problem on this page
+Top of page
+Page details
+Report a problem or mistake on this page
+Date modified:

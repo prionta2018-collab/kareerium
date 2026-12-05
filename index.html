@@ -526,7 +526,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="split">
 <div>
 <h3>Exchange rates used for comparisons</h3>
-<p class="small mut"><!--BOT:FXNOTE-->Bangladesh Bank rates of 28 Nov 2026 for USD, EUR and GBP; AED from its US dollar peg; CAD, AUD, SGD and JPY are estimates. From now on an update bot refreshes these every week. You can type your own rates below.<!--/BOT:FXNOTE--></p>
+<p class="small mut"><!--BOT:FXNOTE-->Market mid-rates of 5 Dec 2026 from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>, refreshed every week by the update bot. Bangladesh Bank’s official rates can differ slightly. You can type your own rates below.<!--/BOT:FXNOTE--></p>
 <div id="fx" class="row2"></div>
 <h3 class="h3m" style="margin-top:26px">National Pay Scale 2026, monthly basic (taka)</h3><p class="small mut">Effective 1 July 2026, phased in over three steps to 1 July 2027 (reported: 40% of the increase from Jul–Dec 2026). Where only one figure is shown, only the starting basic was reported.</p>
 <div class="tbl"><table><thead><tr><th>Grade</th><th class="n">2026 basic</th><th class="n">2015 basic</th><th>Example posts</th></tr></thead><tbody id="ps"></tbody></table></div>
@@ -723,7 +723,7 @@ proc:'Job offer from a Japanese employer, then an Engineer / Specialist in Human
 road:['Learn Japanese to JLPT N3 or above','Gain experience or study in Japan (MEXT)','Apply to Japanese employers','Residence status, then permanent residence after qualifying years'],out:'Ageing population drives demand for engineers.',aix:'Medium',src:['isa','mext']}
 ];
 /* The update bot (tools/update_data.py) rewrites the next line every week. Keep it on one line. */
-/*BOT:FX*/const FX0={BDT:1,USD:124.75,EUR:136.89,GBP:163.61,CAD:89,AUD:82,AED:33.97,SGD:96,JPY:0.8};const FXD='28 Nov 2026';/*/BOT:FX*/
+/*BOT:FX*/const FX0={BDT:1,USD:124.68,EUR:134.96,GBP:161.77,CAD:87.62,AUD:82.09,AED:33.95,SGD:96.25,JPY:0.7757};const FXD='5 Dec 2026';/*/BOT:FX*/
 const LIVE={BDT:32000,USD:2100,EUR:1300,GBP:1700,CAD:2700,AUD:2900,AED:6000,SGD:3200,JPY:180000};
 const LIVEN={BDT:'Dhaka',USD:'US average',EUR:'German city',GBP:'UK outside London',CAD:'Toronto area',AUD:'Sydney or Melbourne',AED:'Dubai',SGD:'Singapore',JPY:'Tokyo'};
 const PS=[[1,'1,56,000 (fixed)','78,000 (fixed)','Secretary'],[2,'1,32,000 – 1,53,000','66,000 – 76,490','Additional Secretary'],[3,'1,13,000','56,500 – 74,400','Joint Secretary; Professor'],[4,'1,00,000','50,000 – 71,200','Associate Professor'],[5,'86,000','43,000 – 69,850','Deputy Secretary'],[6,'71,000','35,500 – 67,010','Assistant Professor'],[7,'58,000','29,000 – 63,410',''],[8,'46,000','23,000 – 55,460',''],[9,'44,000 – 1,05,900','22,000 – 53,060','Entry for BCS cadres and first-class officers; Lecturer'],[11,'25,000 – 60,500','12,500 – 30,230',''],[20,'20,000 – 48,400','8,250 – 20,010','']];

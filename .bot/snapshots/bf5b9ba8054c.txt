@@ -1,0 +1,48 @@
+https://www.bb.org.bd/en/index.php/econdata/exchangerate
+Bangladesh Bank
+Home
+FX Market
+Exchange Rate of Taka
+search previous data
+Select Currency
+All Currency
+USD
+Others
+Search
+FX Rate Sheet effective for 03/12/2026
+(Download .xls or .pdf) View Archive
+Related Links
+Interbank FX Market
+FX Reference Rate
+FX Auction Result
+ACU Payment
+Export Development Fund (EDF)
+FC Clearing
+Foreign Exchange Reserve
+Remittances
+BOP, Export & Import
+Macroeconomic and Financial Data
+Exchange Rate of Taka (Dec 03, 2026)
+The exchange rate of the Taka against the US Dollar is determined based on interbank transactions in the domestic foreign exchange market. This rate is primarily influenced by market-driven demand and supply dynamics.
+The USD/BDT bid and ask rates shown below represent the highest and lowest interbank exchange rates at Dhaka close on the previous business day, while BDT cross rates against other foreign currencies are based on New York and Dhaka closing rates of that day.
+Bangladesh Bank applies the following exchange rates for purchase and sale transactions with the Government and international organizations.
+A. USD/BDT Exchange Rate
+Currency
+Bid Rate
+Ask Rate
+WAR
+USD
+B. Cross Rates
+Currency
+Bid Rate
+Ask Rate
+EUR
+GBP
+AUD
+JPY
+CAD
+SEK
+SGD
+CNH
+INR
+LKR

@@ -1,0 +1,27 @@
+# Publishes kareerium.web.app every time a change is pushed to main.
+# Needs the FIREBASE_SERVICE_ACCOUNT_KAREERIUM secret, which "firebase init hosting:github" creates.
+name: Publish to Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KAREERIUM != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        if: env.HAS_FIREBASE == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ github.token }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KAREERIUM }}
+          channelId: live
+          projectId: kareerium
+      - name: Explain the skip
+        if: env.HAS_FIREBASE != 'true'
+        run: echo "Firebase is not connected yet. Run 'firebase init hosting:github' once to connect it (see README)."

@@ -4,13 +4,20 @@
     "ignore": [
       "firebase.json",
       "README.md",
+      "report.md",
+      "tools/**",
       "**/.*",
       "**/node_modules/**"
     ],
     "headers": [
       {
         "source": "/index.html",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }

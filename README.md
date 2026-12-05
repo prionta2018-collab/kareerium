@@ -34,6 +34,21 @@ To publish an update to Firebase, run `firebase deploy --only hosting` in this f
 
 Pay-scale figures, eligibility rules, scholarship and stipend rates and official overseas wage data were checked on 3 December 2026 (see the verification log on the Data page). Salaries marked "estimate" are rough market ranges, and the 1–5 ratings are editorial judgements. Rules and pay change often: always confirm with the linked official source before making a decision.
 
+## Update bot
+
+A bot in this repository runs every Monday on GitHub Actions (`.github/workflows/update-data.yml`, script in `tools/update_data.py`). You can also start it at any time: open the **Actions** tab, choose **Update data**, then **Run workflow**.
+
+Each run it:
+
+- refreshes the exchange rates used for taka conversions, and refuses any rate that jumped more than 15% (those are reported instead);
+- checks every external link and reports links that fail two weeks in a row;
+- compares official source pages (BPSC, Ministry of Finance, Bangladesh Bank, Blue Card, Erasmus Mundus, UKRI, BLS, Job Bank, Jobs and Skills Australia) with last week and shows what changed;
+- opens a GitHub issue when something needs a person, so the repository owner gets an email.
+
+It never changes salaries, pay scales, age limits or eligibility rules by itself: those need someone to read the circular or gazette and update `index.html`.
+
+**Publishing:** the bot publishes its updates to GitHub Pages. To let it publish to kareerium.web.app as well, connect Firebase once: in the folder with `firebase.json`, run `firebase init hosting:github`, enter `prionta2018-collab/kareerium` as the repository, answer **No** to the build script and to the pull-request preview, and **Yes** to deploying when a pull request is merged, with branch `main`. This stores a key called `FIREBASE_SERVICE_ACCOUNT_KAREERIUM` in the repository's secrets. After that every change to `main` is published to Firebase automatically.
+
 ## Credits
 
 - Developed by Prionta (2506066)

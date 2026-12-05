@@ -1,0 +1,71 @@
+# Kareerium update bot: runs every Monday, and whenever you press "Run workflow" on the Actions tab.
+name: Update data
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC (09:17 in Bangladesh)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KAREERIUM != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check rates, links and official pages
+        id: bot
+        run: python3 tools/update_data.py
+
+      - name: Save changes
+        id: commit
+        run: |
+          git config user.name "kareerium-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .bot
+          if git diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Weekly data update: exchange rates and source checks"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open an issue when something needs a person
+        if: steps.bot.outputs.needs_person == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "${{ steps.bot.outputs.title }}" --body-file report.md
+
+      - name: Rebuild the GitHub Pages site
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on its own."
+
+      - name: Publish to Firebase (kareerium.web.app)
+        if: steps.commit.outputs.pushed == 'true' && env.HAS_FIREBASE == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ github.token }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_KAREERIUM }}
+          channelId: live
+          projectId: kareerium
+
+      - name: Show the report on the run page
+        if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY" || true

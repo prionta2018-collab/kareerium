@@ -32,7 +32,7 @@ To publish an update to Firebase, run `firebase deploy --only hosting` in this f
 
 ## Data and accuracy
 
-Pay-scale figures, eligibility rules, scholarship and stipend rates and official overseas wage data were checked on 3 December 2026 (see the verification log on the Data page). Salaries marked "estimate" are rough market ranges, and the 1–5 ratings are editorial judgements. Rules and pay change often: always confirm with the linked official source before making a decision.
+Pay-scale figures, eligibility rules, scholarship and stipend rates and official overseas wage data were checked on 3 and 5 December 2026 (see the verification log on the Data page). Salaries marked "estimate" are rough market ranges, and the 1–5 ratings are editorial judgements. Rules and pay change often: always confirm with the linked official source before making a decision.
 
 ## Update bot
 
@@ -47,7 +47,7 @@ Each run it:
 
 It never changes salaries, pay scales, age limits or eligibility rules by itself: those need someone to read the circular or gazette and update `index.html`.
 
-**Publishing:** the bot publishes its updates to GitHub Pages. To let it publish to kareerium.web.app as well, connect Firebase once: in the folder with `firebase.json`, run `firebase init hosting:github`, enter `prionta2018-collab/kareerium` as the repository, answer **No** to the build script and to the pull-request preview, and **Yes** to deploying when a pull request is merged, with branch `main`. This stores a key called `FIREBASE_SERVICE_ACCOUNT_KAREERIUM` in the repository's secrets. After that every change to `main` is published to Firebase automatically.
+**Publishing:** updates on `main` (including bot commits) are published automatically to both GitHub Pages and `kareerium.web.app` using the `FIREBASE_SERVICE_ACCOUNT_KAREERIUM` repository secret. To reconnect Firebase Hosting from scratch in the folder with `firebase.json`, run `firebase init hosting:github`, enter `prionta2018-collab/kareerium` as the repository, answer **No** to the build script and to the pull-request preview, and **Yes** to deploying when a pull request is merged, with branch `main`.
 
 ## Credits
 

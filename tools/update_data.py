@@ -137,7 +137,8 @@ def update_rates(page, notes):
             refused.append(f"{c}: {prev} → {val} taka is a jump of more than {int(MAX_JUMP*100)}%")
         else:
             new[c] = val
-    updated = time.strftime("%-d %b %Y", time.gmtime(data.get("time_last_update_unix", time.time())))
+    gm = time.gmtime(data.get("time_last_update_unix", time.time()))
+    updated = f"{gm.tm_mday} {time.strftime('%b %Y', gm)}"
     obj = "{" + ",".join(f"{k}:{fmt_rate(v) if k != 'BDT' else 1}" for k, v in new.items()) + "}"
     block = f"/*BOT:FX*/const FX0={obj};const FXD='{updated}';/*/BOT:FX*/"
     note = (f"<!--BOT:FXNOTE-->Market mid-rates of {updated} from {RATES_CREDIT}, refreshed every week by the update bot. "
